@@ -3,59 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ current_category_label }} — Yuze's Gallery</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/font.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=3">
+    <title>{{ current_category_label }} — Ethan Wang</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=4">
 </head>
 <body>
-    <div class="loading">
-        <div class="loader"></div>
-    </div>
-    <div class="container">
-        <div class="navigator">
-            <div class="title">
-                <a href="{{ url_for('profile') }}" aria-label="Back to Ethan's home page">Ethan's Personal Website</a>
-            </div>
-        </div>
+    <header class="site-header" id="top">
+        <a class="brand" href="{{ url_for('profile') }}">Ethan Wang</a>
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('profile') }}">Portfolio</a>
+        </nav>
+    </header>
+    <main>
         <header class="gallery-header">
-            <a class="back-home" href="{{ url_for('profile') }}"><span aria-hidden="true">&larr;</span> Back to home</a>
+            <p class="gallery-label">Photography</p>
             <div class="gallery-title-row">
-                <div>
-                    <p class="gallery-kicker">Gallery collection</p>
-                    <h1>{{ current_category_label }}</h1>
-                </div>
-                <p>{{ img_list|length }} photos</p>
+                <h1>{{ current_category_label }}</h1>
+                <p class="photo-count">{{ img_list|length }} {{ 'photo' if img_list|length == 1 else 'photos' }}</p>
             </div>
             <nav class="collection-switcher" aria-label="Gallery collections">
-                <a href="{{ url_for('gallery_all') }}" {% if current_category == 'All Photos' %}class="active" aria-current="page"{% endif %}>All Photos</a>
+                <a class="press" href="{{ url_for('gallery_all') }}"{% if current_category == 'All Photos' %} aria-current="page"{% endif %}>All Photos</a>
                 {% for category in categories %}
-                <a href="{{ url_for('gallery', category=category) }}" {% if category == current_category %}class="active" aria-current="page"{% endif %}>{{ category_labels.get(category, category) }}</a>
+                <a class="press" href="{{ url_for('gallery', category=category) }}"{% if category == current_category %} aria-current="page"{% endif %}>{{ category_labels.get(category, category) }}</a>
                 {% endfor %}
             </nav>
         </header>
-        <div class="waterfall">
-            {% for img in img_list%}
-            <div class="item" data-category="{{ img.category }}">
-                <button class="photo-open" type="button" aria-label="Enlarge {{ img.filename }}">
-                    <img src="{{ url_for('static', filename='images/' ~ img.path) }}" alt="{{ img.filename }}" loading="lazy" decoding="async">
+        {% if img_list %}
+        <div class="photo-grid">
+            {% for img in img_list %}
+            <figure>
+                <button class="photo-open press" type="button" aria-label="Enlarge {{ img.filename }}">
+                    <img src="{{ url_for('static', filename='images/' ~ img.path) }}" alt="{{ img.filename }}"{% if loop.index > 3 %} loading="lazy"{% endif %} decoding="async">
                 </button>
-                <div class="view">
-                    <div class="category-label">{{ category_labels.get(img.category, img.category) }}</div>
-                    <div class="date">{{img.date}}</div>
-                </div>
-                <!-- <div class="desc">1 convallis timestamp</div> -->
-            </div>	 
+                <figcaption class="photo-caption">
+                    <span>{{ category_labels.get(img.category, img.category) }}</span>
+                    <span>{{ img.date }}</span>
+                </figcaption>
+            </figure>
             {% endfor %}
-          </div>
-          <p class="empty-gallery">No photos in this collection yet.</p>
-          <div class="gallery-footer-space" aria-hidden="true"></div>
-    </div>
-    <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full-size photo viewer" hidden>
-        <button class="lightbox-close" type="button" aria-label="Close full-size photo">&times;</button>
-        <img class="lightbox-image" src="" alt="">
-    </div>
-    <script src="{{ url_for('static', filename='js/loading.js') }}?v=2"></script>
-    <script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=1"></script>
+        </div>
+        {% else %}
+        <p class="empty-gallery">No photos in this collection yet.</p>
+        {% endif %}
+    </main>
+    <footer class="site-footer"><a href="{{ url_for('profile') }}">Portfolio</a><a href="#top">Back to top</a></footer>
+    <dialog class="lightbox" aria-label="Full-size photo viewer">
+        <button class="lightbox-close press" type="button" aria-label="Close full-size photo" autofocus>&times;</button>
+        <img class="lightbox-image" alt="">
+    </dialog>
+    <script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=2" defer></script>
 </body>
 </html>

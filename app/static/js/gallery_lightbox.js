@@ -1,36 +1,23 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const lightbox = document.querySelector(".lightbox");
-  const lightboxImage = document.querySelector(".lightbox-image");
-  const closeButton = document.querySelector(".lightbox-close");
-  let lastTrigger = null;
+const lightbox = document.querySelector(".lightbox");
+const lightboxImage = lightbox.querySelector(".lightbox-image");
+const closeButton = lightbox.querySelector(".lightbox-close");
 
-  if (!lightbox || !lightboxImage || !closeButton) return;
-
-  const closeLightbox = () => {
-    lightbox.hidden = true;
-    lightboxImage.src = "";
-    document.body.classList.remove("lightbox-open");
-    lastTrigger?.focus();
-  };
-
-  document.querySelectorAll(".photo-open").forEach((button) => {
-    button.addEventListener("click", () => {
-      const image = button.querySelector("img");
-      if (!image) return;
-      lastTrigger = button;
-      lightboxImage.src = image.currentSrc || image.src;
-      lightboxImage.alt = image.alt;
-      lightbox.hidden = false;
-      document.body.classList.add("lightbox-open");
-      closeButton.focus();
-    });
+document.querySelectorAll(".photo-open").forEach((button) => {
+  button.addEventListener("click", () => {
+    const photo = button.querySelector("img");
+    lightboxImage.src = photo.currentSrc || photo.src;
+    lightboxImage.alt = photo.alt;
+    // Safari does not focus buttons on pointer click. Focus before opening
+    // so the dialog can return focus to the photo upon closing.
+    button.focus({ preventScroll: true });
+    lightbox.showModal();
   });
+});
 
-  closeButton.addEventListener("click", closeLightbox);
-  lightbox.addEventListener("click", (event) => {
-    if (event.target === lightbox) closeLightbox();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
-  });
+closeButton.addEventListener("click", () => lightbox.close());
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) lightbox.close();
+});
+lightbox.addEventListener("close", () => {
+  if (!lightbox.open) lightboxImage.removeAttribute("src");
 });
