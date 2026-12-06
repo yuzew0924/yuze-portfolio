@@ -2,8 +2,12 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from app.photo_descriptions import PHOTO_DESCRIPTIONS
+
 
 IMAGE_DIR = Path(__file__).resolve().parent / "static" / "images"
+PREVIEW_WIDTHS = (360, 720)
+PREVIEW_DIRECTORY = "_previews"
 PHOTO_MANIFEST = IMAGE_DIR / "photos.json"
 WEB_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 DEFAULT_CATEGORY = "Uncategorized"
@@ -32,6 +36,9 @@ def get_images():
     photo_manifest = load_photo_manifest()
 
     for image_path in IMAGE_DIR.rglob("*"):
+        relative_path = image_path.relative_to(IMAGE_DIR)
+        if relative_path.parts[0] == PREVIEW_DIRECTORY:
+            continue
         if not image_path.is_file():
             continue
 
@@ -40,7 +47,6 @@ def get_images():
             continue
 
         modified_time = image_path.stat().st_mtime
-        relative_path = image_path.relative_to(IMAGE_DIR)
         manifest_data = photo_manifest.get(relative_path.as_posix(), {})
         category = relative_path.parts[0] if len(relative_path.parts) > 1 else DEFAULT_CATEGORY
         dedupe_key = relative_path.with_suffix("").as_posix().lower()
@@ -48,6 +54,7 @@ def get_images():
             "filename": image_path.name,
             "path": relative_path.as_posix(),
             "category": category,
+            "description": PHOTO_DESCRIPTIONS.get(relative_path.as_posix()),
             "date": manifest_data.get(
                 "date", datetime.fromtimestamp(modified_time).strftime("%Y-%m-%d")
             ),
@@ -63,8 +70,22 @@ def get_images():
             image_candidates[dedupe_key] = image
 
     images = image_candidates.values()
-    return sorted(images, key=lambda image: image["sort_key"], reverse=True)
+    return sorted(images, key=lambda image: (-image["sort_key"], image["path"]))
 
 
 def get_categories(images):
     return sorted({image["category"] for image in images})
+
+
+def preview_path(photo_path, width):
+    return Path(PREVIEW_DIRECTORY, str(width), photo_path).with_suffix(".webp")
+
+
+def add_previews(images):
+    for image in images:
+        image["previews"] = {
+            width: path.as_posix()
+            for width in PREVIEW_WIDTHS
+            if (IMAGE_DIR / (path := preview_path(image["path"], width))).is_file()
+        }
+    return images

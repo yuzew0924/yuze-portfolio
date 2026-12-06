@@ -7,7 +7,6 @@
 }
 .hero-copy:only-child { grid-column: 1 / -1; max-width: 55rem; }
 .hero h1 { max-width: 11ch; text-wrap: balance; }
-.hero h1 em { color: var(--accent); }
 .hero-copy p, .about-copy p, .contact p { margin-top: 20px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button {
@@ -63,4 +62,39 @@
 }
 @media (max-width: 350px) {
     .contact-links { grid-template-columns: 1fr; }
+}
+
+.hero-copy .hero-affiliation {
+    margin: 0 0 16px;
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 650;
+}
+.hero-copy .hero-intro { max-width: 32ch; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.featured-project {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 64px);
+}
+.featured-copy { display: grid; gap: 12px; justify-items: start; }
+.featured-copy h3 { font-size: clamp(1.6rem, 3.4vw, 2.65rem); }
+.schedule-preview {
+    background: var(--paper);
+    border-radius: 10px;
+    padding: clamp(10px, 2.5vw, 28px);
+}
+.schedule-preview figcaption { margin-bottom: 6px; font-weight: 650; }
+.schedule-preview table { width: 100%; table-layout: fixed; border-spacing: 3px; font-size: .8125rem; text-align: center; }
+.schedule-preview th { font-weight: 600; color: var(--muted); }
+.schedule-preview td { height: 36px; background: white; border-radius: 4px; }
+.schedule-preview th:first-child { width: 3rem; }
+.schedule-preview td:first-child { background: transparent; }
+.schedule-preview .schedule-block { background: var(--tint); color: var(--accent); font-weight: 650; }
+.schedule-preview .math { background: #e6ebf5; color: #303f65; }
+.schedule-preview .lab { background: #f5e8da; color: #66482d; }
+@media (max-width: 720px) {
+    .featured-project { grid-template-columns: 1fr; padding-inline: clamp(12px, 4vw, 24px); }
+    .schedule-preview th:first-child { width: 2.35rem; }
 }

@@ -1,9 +1,6 @@
-import random
-
 from flask import Flask, abort, redirect, render_template, url_for
-from PIL import Image
 
-from app.photo_loader import IMAGE_DIR, get_categories, get_images
+from app.photo_loader import add_previews, get_categories, get_images
 
 app = Flask(__name__)
 
@@ -14,52 +11,26 @@ CATEGORY_LABELS = {
     "Night": "Night Sky",
 }
 
-def add_image_ratios(images):
-    collage_images = []
-    for image in images:
-        try:
-            with Image.open(IMAGE_DIR / image["path"]) as photo:
-                width, height = photo.size
-        except (OSError, ValueError):
-            width, height = 1, 1
-
-        collage_image = image.copy()
-        collage_image["aspect_ratio"] = width / max(height, 1)
-        collage_images.append(collage_image)
-
-    return collage_images
-
-
-def get_landscape_images(images, min_ratio=1.4):
-    landscape_images = []
-    for image in images:
-        try:
-            with Image.open(IMAGE_DIR / image["path"]) as photo:
-                width, height = photo.size
-        except (OSError, ValueError):
-            continue
-
-        if width / max(height, 1) >= min_ratio:
-            landscape_images.append(image)
-
-    return landscape_images
+HERO_PHOTO = "Landscapes/000084040020.webp"
+GALLERY_COVERS = (
+    "Urban/DSC00164.webp",
+    "Nature/000084040007.webp",
+    "Aviation/DSC07441.webp",
+    "People/DSC03230.webp",
+)
 
 
 @app.route('/')
 def profile():
-    img_list = get_images()
-    landscape_images = get_landscape_images(img_list)
-    cover_pool = landscape_images or img_list
-    covers = random.sample(cover_pool, min(4, len(cover_pool)))
-    hero_image = random.choice(landscape_images or img_list) if img_list else None
-    gallery_entry = {
-        "covers": add_image_ratios(covers),
-        "count": len(img_list),
-    }
+    images = get_images()
+    by_path = {image["path"]: image for image in images}
+    hero = by_path.get(HERO_PHOTO, images[0] if images else None)
+    covers = [by_path[path] for path in GALLERY_COVERS if path in by_path]
+    covers.extend(image for image in images[:4] if image not in covers)
     return render_template(
         'profile.html',
-        gallery_entry=gallery_entry,
-        hero_image=hero_image,
+        gallery_entry={"covers": add_previews(covers[:4]), "count": len(images)},
+        hero_image=add_previews([hero])[0] if hero else None,
     )
 
 
@@ -76,14 +47,13 @@ def gallery(category):
         abort(404)
 
     category_images = [image for image in img_list if image["category"] == category]
-    random.shuffle(category_images)
     return render_template(
         'gallery.html',
         categories=categories,
         category_labels=CATEGORY_LABELS,
         current_category=category,
         current_category_label=CATEGORY_LABELS.get(category, category),
-        img_list=category_images,
+        img_list=add_previews(category_images),
     )
 
 
@@ -91,14 +61,13 @@ def gallery(category):
 def gallery_all():
     img_list = get_images()
     categories = get_categories(img_list)
-    random.shuffle(img_list)
     return render_template(
         'gallery.html',
         categories=categories,
         category_labels=CATEGORY_LABELS,
         current_category='All Photos',
         current_category_label='All Photos',
-        img_list=img_list,
+        img_list=add_previews(img_list),
     )
 
 

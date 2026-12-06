@@ -1,0 +1,9 @@
+{% macro photo_image(photo, alt, sizes, loading='lazy', priority='auto') -%}
+<img
+    src="{{ url_for('static', filename='images/' ~ (photo.previews.get(720) or photo.previews.get(360) or photo.path)) }}"
+    {% if photo.previews %}
+    srcset="{% for width, path in photo.previews.items() %}{{ url_for('static', filename='images/' ~ path) }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}"
+    sizes="{{ sizes }}"
+    {% endif %}
+    alt="{{ alt }}" loading="{{ loading }}" fetchpriority="{{ priority }}" decoding="async">
+{%- endmacro %}

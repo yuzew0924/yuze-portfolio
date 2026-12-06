@@ -1,3 +1,4 @@
+{% from 'photo.html' import photo_image %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ current_category_label }} — Ethan Wang</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=4">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=5">
 </head>
 <body>
     <header class="site-header" id="top">
@@ -32,8 +33,13 @@
         <div class="photo-grid">
             {% for img in img_list %}
             <figure>
-                <button class="photo-open press" type="button" aria-label="Enlarge {{ img.filename }}">
-                    <img src="{{ url_for('static', filename='images/' ~ img.path) }}" alt="{{ img.filename }}"{% if loop.index > 3 %} loading="lazy"{% endif %} decoding="async">
+                {% set category_label = category_labels.get(img.category, img.category) %}
+                {% set description = img.description or (category_label ~ ' photograph from ' ~ img.date) %}
+                <button class="photo-open press" type="button"
+                        aria-label="Enlarge photo {{ loop.index }}: {{ description }}"
+                        data-full-src="{{ url_for('static', filename='images/' ~ img.path) }}"
+                        data-description="{{ description }}">
+                    {{ photo_image(img, '', '(max-width: 480px) 90vw, (max-width: 850px) 44vw, (max-width: 1440px) 29vw, 420px', 'eager' if loop.index <= 3 else 'lazy') }}
                 </button>
                 <figcaption class="photo-caption">
                     <span>{{ category_labels.get(img.category, img.category) }}</span>
@@ -49,8 +55,16 @@
     <footer class="site-footer"><a href="{{ url_for('profile') }}">Portfolio</a><a href="#top">Back to top</a></footer>
     <dialog class="lightbox" aria-label="Full-size photo viewer">
         <button class="lightbox-close press" type="button" aria-label="Close full-size photo" autofocus>&times;</button>
-        <img class="lightbox-image" alt="">
+        <div class="lightbox-stage">
+            <img class="lightbox-image" alt="">
+            <p class="lightbox-error" role="status" hidden>Couldn’t load this photo.</p>
+        </div>
+        <div class="lightbox-toolbar">
+            <button class="lightbox-step press" type="button" data-step="-1">Previous</button>
+            <p class="lightbox-count" aria-live="polite"></p>
+            <button class="lightbox-step press" type="button" data-step="1">Next</button>
+        </div>
     </dialog>
-    <script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=2" defer></script>
+    <script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=3" defer></script>
 </body>
 </html>

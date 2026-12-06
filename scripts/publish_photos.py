@@ -66,6 +66,7 @@ def main():
     if args.force:
         optimize_command.append("--force")
     run(*optimize_command)
+    run(sys.executable, "scripts/build_photo_previews.py")
 
     run("git", "add", "-A", "--", PHOTO_OUTPUT)
     staged_photos = run(
