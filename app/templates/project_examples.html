@@ -1,7 +1,7 @@
 {% from 'photo.html' import photo_image %}
 
 {% macro schedules_example(schedules, compare=false) %}
-    <section class="schedule-example" aria-label="Illustrative schedule comparison" data-schedules>
+    <section class="schedule-example" aria-label="Illustrative schedule comparison">
         {% if not compare %}
         <div class="option-group" aria-label="Schedule preference" hidden>
             {% for schedule in schedules %}
@@ -51,9 +51,46 @@
     {{ photo_image(moon_photo, moon_photo.description, '(max-width: 720px) 92vw, 50vw') }}
     <figcaption>
         <strong>Custom CNN prediction</strong>
-        <p>New moon · 60% model score</p>
+        <p class="moon-result">New moon</p>
+        <p>60% model score on this photograph</p>
         <a class="text-link" href="{{ url_for('album', category='night', photo='DSC06874') }}">View the original photo</a>
     </figcaption>
 </figure>
 {% endif %}
+{% endmacro %}
+
+{% macro jobfolio_example() %}
+<section class="job-board" aria-label="Jobfolio application board" data-job-board>
+    <div class="board-header">
+        <div><h3>Applications</h3><p>Sample records</p></div>
+        <label hidden>Filter by status
+            <select data-job-status>
+                <option value="all">All statuses</option>
+                <option value="saved">Saved</option>
+                <option value="applied">Applied</option>
+                <option value="interview">Interview</option>
+            </select>
+        </label>
+    </div>
+    <div class="board-columns">
+        {% for status, label, role, team in [
+            ('saved', 'Saved', 'Robotics Intern', 'Perception team'),
+            ('applied', 'Applied', 'Software Engineer Intern', 'Platform team'),
+            ('interview', 'Interview', 'Machine Learning Intern', 'Applied ML team')
+        ] %}
+        <section class="board-column" data-job-column="{{ status }}">
+            <h4>{{ label }}</h4>
+            <article><strong>{{ role }}</strong><p>{{ team }}</p></article>
+        </section>
+        {% endfor %}
+    </div>
+</section>
+{% endmacro %}
+
+{% macro project_example(slug, schedules, moon_photo, description='') %}
+    {% if slug == 'calendar-agent' %}{{ schedules_example(schedules) }}
+    {% elif slug == 'uw-major-advisor' %}{{ advisor_example() }}
+    {% elif slug == 'lunar-phase-classification' %}{{ moon_example(moon_photo) }}
+    {% elif slug == 'jobfolio' %}{{ jobfolio_example() }}
+    {% else %}<p class="preview-description">{{ description }}</p>{% endif %}
 {% endmacro %}

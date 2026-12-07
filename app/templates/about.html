@@ -4,14 +4,19 @@
 {% block content %}
 <article class="about-page">
     <div class="about-intro">
+        {% if about_photo %}
+        <figure>{{ photo_image(about_photo, about_photo.description, '(max-width: 720px) 90vw, 43vw', 'eager') }}</figure>
+        {% endif %}
         <div>
             <h1>About</h1>
             <p class="intro">I’m Ethan, a computer science student at the University of Washington. I enjoy building things that help people make decisions and exploring how machines perceive the world.</p>
             <p>That curiosity is what draws me toward robotics. I’m interested in how a robot makes sense of its surroundings and uses what it sees to plan its next move.</p>
+            <div class="action-row">
+                <a class="text-link" href="mailto:yuzew924@uw.edu">Email</a>
+                <a class="text-link" href="https://github.com/yuzew0924">GitHub</a>
+                <a class="text-link" href="mailto:yuzew924@uw.edu?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>
+            </div>
         </div>
-        {% if about_photo %}
-        <figure>{{ photo_image(about_photo, about_photo.description, '(max-width: 720px) 90vw, 43vw', 'eager') }}</figure>
-        {% endif %}
     </div>
     <section class="detail-notes">
         <h2>What I work on</h2>

@@ -33,15 +33,26 @@ def profile():
         return redirect(url_for("photography"))
     if request.args.get("mode") == "tech":
         return redirect(url_for("profile"))
-    return render_template("profile.html", projects=PROJECTS, schedules=SCHEDULES, moon_photo=find_photo(MOON_PHOTO))
+    selected = request.args.get("project", "calendar-agent")
+    if selected not in PROJECTS:
+        selected = "calendar-agent"
+    return render_template(
+        "profile.html", projects=PROJECTS, selected=selected,
+        schedules=SCHEDULES, moon_photo=find_photo(MOON_PHOTO),
+    )
 
 
+@app.route("/work/lunar-phase", defaults={"slug": "lunar-phase-classification"})
 @app.route("/work/<slug>")
 def project(slug):
     if slug not in PROJECTS:
         abort(404)
-    moon = find_photo(MOON_PHOTO) if slug == "lunar-phase-classification" else None
-    return render_template("project.html", project=PROJECTS[slug], slug=slug, schedules=SCHEDULES, moon_photo=moon)
+    if slug == "lunar-phase-classification" and request.path != "/work/lunar-phase":
+        return redirect(url_for("project", slug=slug), code=301)
+    return render_template(
+        "project.html", project=PROJECTS[slug], projects=PROJECTS, slug=slug,
+        schedules=SCHEDULES, moon_photo=find_photo(MOON_PHOTO),
+    )
 
 
 @app.route("/about")

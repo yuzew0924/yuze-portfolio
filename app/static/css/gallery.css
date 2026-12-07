@@ -71,3 +71,17 @@ body:has(.lightbox[open]) { overflow: hidden; }
 .moon-camera > div { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .moon-camera dt { font-weight: 650; }
 .moon-camera dd { margin: 0; }
+
+.album-covers {
+    padding: 15px 9px;
+    background-color: #221b17;
+    border-radius: 5px;
+    background-image: repeating-linear-gradient(90deg, #221b17 0 5px, transparent 5px 12px, #221b17 12px 17px),
+        linear-gradient(transparent 4px, #ac8251 4px 11px, transparent 11px calc(100% - 11px), #ac8251 calc(100% - 11px) calc(100% - 4px), transparent calc(100% - 4px));
+}
+.album-cover { border: 1px solid #674c37; }
+.album-cover:hover, .album-cover:focus-visible { border-color: #ffd08b; }
+@media (max-width: 680px) {
+    .album-covers { grid-template-columns: unset; grid-auto-flow: column; grid-auto-columns: minmax(112px, 35%); overflow-x: auto; scroll-snap-type: x proximity; }
+    .album-cover { scroll-snap-align: start; }
+}

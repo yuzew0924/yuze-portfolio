@@ -1,22 +1,60 @@
-const picker = document.querySelector(".work-picker");
+const film = document.querySelector("[data-film-picker]");
 
-if (picker) {
-  const buttons = [...picker.querySelectorAll("[data-project]")];
-  const previews = document.querySelectorAll("[data-preview]");
+if (film) {
+  const frames = [...film.querySelectorAll("[data-project]")];
+  const prints = new Map(
+    [...document.querySelectorAll("[data-preview]")].map((print) => [print.dataset.preview, print]),
+  );
+  const tray = document.getElementById("work-print");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let printing = null;
 
-  function selectProject(slug) {
-    buttons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.project === slug));
-    });
-    previews.forEach((preview) => { preview.hidden = preview.dataset.preview !== slug; });
-  }
+  film.addEventListener("click", (event) => {
+    const frame = event.target.closest("[data-project]");
+    if (!frame || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
 
-  picker.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-project]");
-    if (button) selectProject(button.dataset.project);
+    const slug = frame.dataset.project;
+    const next = prints.get(slug);
+    if (!next.hidden) return;
+    const previous = [...prints.values()].find((print) => !print.hidden);
+
+    printing?.cancel();
+    film.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    frame.setAttribute("aria-current", "true");
+    previous.hidden = true;
+    next.hidden = false;
+
+    const url = new URL(location.href);
+    url.searchParams.set("project", slug);
+    history.replaceState(history.state, "", url);
+
+    if (!reduceMotion.matches) {
+      const leaving = previous.cloneNode(true);
+      leaving.hidden = false;
+      leaving.removeAttribute("id");
+      leaving.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+      leaving.classList.add("print-leaving");
+      leaving.inert = true;
+      tray.append(leaving);
+      const exit = leaving.animate(
+        [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(12px)" }],
+        { duration: 105, easing: "ease-in" },
+      );
+      exit.finished.then(() => leaving.remove(), () => leaving.remove());
+      printing = next.animate(
+        [
+          { opacity: 0, transform: "translateY(-42px)", clipPath: "inset(0 0 100% 0)" },
+          { opacity: 1, transform: "translateY(0)", clipPath: "inset(0 0 0 0)" },
+        ],
+        { duration: 330, easing: "cubic-bezier(.23, 1, .32, 1)" },
+      );
+    }
+
+    if (matchMedia("(max-width: 800px)").matches && tray.getBoundingClientRect().top > innerHeight * .7) {
+      document.querySelector(".print-station").scrollIntoView({ block: "start" });
+    }
   });
-  selectProject(buttons[0].dataset.project);
-  picker.hidden = false;
 }
 
 document.querySelectorAll(".option-group").forEach((controls) => {
@@ -43,4 +81,22 @@ document.querySelectorAll("[data-citation]").forEach((link) => {
     source.open = true;
     source.querySelector("summary").focus();
   });
+});
+
+document.querySelectorAll("[data-job-board]").forEach((board) => {
+  const filter = board.querySelector("[data-job-status]");
+  const columns = board.querySelectorAll("[data-job-column]");
+  filter.addEventListener("change", () => {
+    columns.forEach((column) => {
+      column.hidden = filter.value !== "all" && column.dataset.jobColumn !== filter.value;
+    });
+  });
+  filter.closest("label").hidden = false;
+});
+
+document.querySelectorAll(".film-strip").forEach((strip) => {
+  const current = strip.querySelector("[aria-current]");
+  if (current && strip.scrollWidth > strip.clientWidth) {
+    strip.scrollLeft = current.getBoundingClientRect().left - strip.getBoundingClientRect().left - 10;
+  }
 });

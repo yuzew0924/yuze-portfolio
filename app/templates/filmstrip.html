@@ -1,0 +1,37 @@
+{% from 'photo.html' import photo_image %}
+
+{% macro frame_art(slug, moon, schedules) %}
+<span class="frame-art art-{{ slug }}" aria-hidden="true">
+    {% if slug == 'calendar-agent' %}
+    <span class="mini-calendar">
+        {% for day in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri') %}<i>{{ day }}</i>{% endfor %}
+        {% for row in schedules[0].rows if row[1:]|select|list %}
+            {% for course in row[1:] %}{% if course %}<b>{{ course }}</b>{% else %}<i></i>{% endif %}{% endfor %}
+        {% endfor %}
+    </span>
+    {% elif slug == 'uw-major-advisor' %}
+    <span class="mini-answer"><strong>Informatics prerequisites</strong><i>INFO 200 · Programming · Statistics</i><i>UW Information School [1]</i></span>
+    {% elif slug == 'lunar-phase-classification' and moon %}
+    {{ photo_image(moon, '', '180px') }}
+    {% elif slug == 'jobfolio' %}
+    <span class="mini-board"><i>Saved</i><i>Applied</i><i>Interview</i><b></b><b></b><b></b></span>
+    {% else %}
+    <span class="mini-answer"><strong>Heart Disease Analysis</strong><i>Exploratory analysis</i><i>Model comparison</i></span>
+    {% endif %}
+</span>
+{% endmacro %}
+
+{% macro filmstrip(projects, moon, schedules, current='', interactive=false) %}
+<nav class="film-navigation" aria-label="Projects">
+    <div class="film-strip"{% if interactive %} data-film-picker{% endif %}>
+        {% for slug, project in projects.items() %}
+        <a class="film-frame" href="{{ url_for('project', slug=slug) }}"
+           {% if interactive %} data-project="{{ slug }}" aria-controls="preview-{{ slug }}"{% endif %}
+           {% if slug == current %} aria-current="{{ 'true' if interactive else 'page' }}"{% endif %}>
+            {{ frame_art(slug, moon, schedules) }}
+            <span class="frame-name">{{ project.title }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</nav>
+{% endmacro %}
