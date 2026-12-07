@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'project_examples.html' import project_example, moon_example %}
+{% from 'project_examples.html' import project_example %}
 {% from 'filmstrip.html' import filmstrip %}
 {% set home_scene = true %}
 {% block title %}Work — Ethan Wang{% endblock %}
@@ -25,15 +25,5 @@
         </div>
     </div>
 </section>
-{% if moon_photo %}
-<section class="story story-moon" id="lunar-project" aria-labelledby="moon-story">
-    {{ moon_example(moon_photo) }}
-    <div class="story-copy">
-        <h2 id="moon-story">Same moon, two ways to see it</h2>
-        <p>I took this photo and later ran it through my lunar phase classifier.</p>
-        <a class="text-link" href="{{ url_for('project', slug='lunar-phase-classification') }}">See the classification project</a>
-    </div>
-</section>
-{% endif %}
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=3" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=4" defer></script>{% endblock %}

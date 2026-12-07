@@ -96,7 +96,13 @@ document.querySelectorAll("[data-job-board]").forEach((board) => {
 
 document.querySelectorAll(".film-strip").forEach((strip) => {
   const current = strip.querySelector("[aria-current]");
-  if (current && strip.scrollWidth > strip.clientWidth) {
+  if (!current) return;
+  if (strip.scrollWidth > strip.clientWidth) {
     strip.scrollLeft = current.getBoundingClientRect().left - strip.getBoundingClientRect().left - 10;
+  } else if (strip.hasAttribute("data-film-picker")) {
+    const viewport = strip.closest(".film-navigation");
+    const frame = current.getBoundingClientRect();
+    const bounds = viewport.getBoundingClientRect();
+    if (frame.bottom > bounds.bottom) viewport.scrollTop += frame.bottom - bounds.bottom + 12;
   }
 });
