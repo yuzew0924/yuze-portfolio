@@ -280,8 +280,7 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
         align-self: stretch;
         width: min(100%, 315px);
         justify-self: start;
-        padding: 0 10px;
-
+        padding-inline: 10px;
     }
     .work-home .film-strip {
         position: relative;
@@ -291,52 +290,74 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
         box-shadow: none;
         gap: 0;
         min-height: 100%;
-        padding: 36px 10% 18px;
-        grid-auto-rows: 132px;
-        filter: drop-shadow(9px 9px 8px #4e2c2349);
+        padding: 30px 0 16px;
+        grid-auto-rows: 126px;
+        filter: drop-shadow(2px 4px 3px #2b180f42) drop-shadow(12px 14px 13px #4d2e1d42);
     }
     .work-home .film-strip::before {
         content: "";
         position: absolute;
         z-index: -1;
-        inset: -4px -12% -8px;
-        background: #382414;
-        clip-path: polygon(14% 0, 91% 0, 83% 17%, 76% 32%, 77% 47%, 92% 62%, 94% 75%, 84% 89%, 70% 100%, 0 100%, 16% 89%, 25% 75%, 21% 62%, 8% 47%, 5% 32%, 9% 17%);
-        clip-path: shape(from 14% 0%, line to 91% 0%,
-            curve to 77% 47% with 88% 15% / 70% 32%,
-            curve to 94% 75% with 81% 56% / 97% 62%,
-            curve to 70% 100% with 91% 87% / 78% 96%,
-            line to 0% 100%,
-            curve to 25% 75% with 10% 93% / 23% 86%,
-            curve to 8% 47% with 26% 64% / 11% 55%,
-            curve to 14% 0% with 0% 32% / 7% 13%, close);
+        inset: 0 -2%;
+        background:
+            repeating-linear-gradient(173deg, #fde1ba06 0 1px, transparent 1px 5px),
+            linear-gradient(102deg, #1a100c 4%, #523522 28%, #352117 48%, #261711 71%, #533725 96%);
+        clip-path: polygon(13% 0, 89% 0, 80% 20%, 80% 32%, 89% 45%, 96% 57%, 90% 69%, 82% 80%, 76% 100%, 1% 100%, 6% 80%, 14% 69%, 20% 57%, 13% 45%, 4% 32%, 4% 20%);
+        clip-path: shape(from 13% 0%, line to 89% 0%,
+            curve to 80% 27% with 87% 10% / 77% 19%,
+            curve to 96% 55% with 80% 37% / 97% 47%,
+            curve to 85% 76% with 97% 64% / 89% 71%,
+            curve to 76% 100% with 80% 84% / 78% 94%,
+            line to 1% 100%,
+            curve to 10% 76% with 4% 91% / 5% 84%,
+            curve to 20% 55% with 13% 70% / 21% 63%,
+            curve to 4% 27% with 21% 46% / 4% 36%,
+            curve to 13% 0% with 3% 16% / 12% 8%, close);
     }
     .work-home .film-frame {
         --frame-x: 0%;
         --frame-angle: 0deg;
         position: relative;
+        justify-self: center;
+        width: 63%;
         transform: translateX(var(--frame-x)) rotate(var(--frame-angle));
-        padding: 6px 5px;
+        margin-block: 4px;
+        padding: 4px;
         min-height: 0;
         grid-template-rows: minmax(0, 1fr) auto;
-        background: #432b16;
-        border-color: #56381c;
+        background: linear-gradient(150deg, #493222, #2c1b13);
+        border: 1px solid #97714e5c;
+        border-radius: 4px;
+        box-shadow: inset 0 1px 1px #f1be8522, 0 2px 3px #170d0a58;
     }
-    .work-home .film-frame:nth-child(1) { --frame-x: 10%; --frame-angle: 13deg; }
-    .work-home .film-frame:nth-child(2) { --frame-x: -3%; --frame-angle: 6deg; }
-    .work-home .film-frame:nth-child(3) { --frame-x: 1%; --frame-angle: -11deg; }
-    .work-home .film-frame:nth-child(4) { --frame-x: 18%; --frame-angle: -3deg; }
-    .work-home .film-frame:nth-child(5) { --frame-x: 7%; --frame-angle: 15deg; }
+    .work-home .film-frame:nth-child(1) { --frame-x: 0%; --frame-angle: 7deg; }
+    .work-home .film-frame:nth-child(2) { --frame-x: -7%; --frame-angle: 4deg; }
+    .work-home .film-frame:nth-child(3) { --frame-x: -12%; --frame-angle: -2deg; }
+    .work-home .film-frame:nth-child(4) { --frame-x: -3%; --frame-angle: -8deg; }
+    .work-home .film-frame:nth-child(5) { --frame-x: 8%; --frame-angle: -5deg; }
+    .work-home .film-frame:nth-child(6) { --frame-x: 10%; --frame-angle: 3deg; }
+    .work-home .film-frame:nth-child(7) { --frame-x: 2%; --frame-angle: 7deg; }
+    .work-home .film-frame:nth-child(8) { --frame-x: -7%; --frame-angle: 5deg; }
     .work-home .film-frame::before, .work-home .film-frame::after {
-        content: ""; position: absolute; top: 5px; bottom: 4px; width: 6px;
-        background: repeating-linear-gradient(#edc99a 0 7px, transparent 7px 17px);
+        content: "";
+        position: absolute;
+        top: 1px;
+        bottom: 1px;
+        width: 8px;
+        background: repeating-linear-gradient(
+            #332116 0 2px, #be9a75 2px 3px, #ebd5b6 3px 9px, #c7a484 9px 10px, transparent 10px 18px
+        );
         pointer-events: none;
     }
-    .work-home .film-frame::before { left: -11px; }
-    .work-home .film-frame::after { right: -11px; }
+    .work-home .film-frame::before { left: -13px; }
+    .work-home .film-frame::after { right: -13px; }
     .work-home .frame-art { height: 100%; aspect-ratio: auto; }
     .work-home .frame-name { min-height: unset; font-size: .72rem; }
-    .work-home .film-frame[aria-current] { border-color: #ffca6d; box-shadow: 0 0 9px 3px #ffb84cbd; z-index: 1; }
+}
+.work-home .film-frame[aria-current] {
+    border-color: #e9ad60;
+    box-shadow: 0 0 0 1px #ffc67660, 0 0 9px #ffae5375, inset 0 0 4px #ed9d5261;
+    z-index: 1;
 }
 @media (max-width: 800px) {
     .work-home .work-index { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "film" "station" "footer"; gap: 18px; padding: 18px var(--gutter) 0; }
@@ -375,10 +396,6 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
 
 .work-home .frame-art { background: #21160e; }
 .work-home .frame-art img { object-fit: contain; }
-@media (min-width: 801px) {
-    .work-home .film-photo:nth-child(2n) { --frame-x: 8%; --frame-angle: -5deg; }
-    .work-home .film-photo:nth-child(2n + 1) { --frame-x: 4%; --frame-angle: 5deg; }
-}
 @media (max-width: 800px) {
     .work-home .film-strip {
         grid-auto-flow: row;
