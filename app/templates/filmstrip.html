@@ -21,8 +21,8 @@
 </span>
 {% endmacro %}
 
-{% macro filmstrip(projects, moon, schedules, current='', interactive=false, frame_photos=none) %}
-<nav class="film-navigation" aria-label="Projects"{% if interactive %} tabindex="0"{% endif %}>
+{% macro filmstrip(projects, moon, schedules, current='', interactive=false, frame_photos=none, film_photos=()) %}
+<nav class="film-navigation" aria-label="{{ 'Projects and photos' if interactive else 'Projects' }}">
     <div class="film-strip"{% if interactive %} data-film-picker{% endif %}>
         {% for slug, project in projects.items() %}
         <a class="film-frame" href="{{ url_for('project', slug=slug) }}"
@@ -37,6 +37,13 @@
         </a>
         {% endfor %}
         {% if interactive %}
+        {% for entry in film_photos %}
+        {% set photo = entry.photo %}
+        <a class="film-frame film-photo" href="{{ url_for('album', category=photo.category|lower, photo=photo.filename.rsplit('.', 1)[0]) }}">
+            <span class="frame-art">{{ photo_image(photo, '', '230px') }}</span>
+            <span class="frame-name">{{ entry.label }}</span>
+        </a>
+        {% endfor %}
         <a class="film-more" href="{{ url_for('photography') }}">View more photos</a>
         {% endif %}
     </div>

@@ -9,7 +9,7 @@
         <h1>Work</h1>
         <p class="intro">Projects in AI, computer vision, and robotics.</p>
     </div>
-    {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos) }}
+    {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos, film_photos=film_photos) }}
     <div class="print-station">
         <div class="camera-head">
             <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">
@@ -29,4 +29,4 @@
     {% include 'contact_footer.html' %}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=4" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=5" defer></script>{% endblock %}

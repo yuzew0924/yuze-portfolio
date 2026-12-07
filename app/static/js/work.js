@@ -94,15 +94,9 @@ document.querySelectorAll("[data-job-board]").forEach((board) => {
   filter.closest("label").hidden = false;
 });
 
-document.querySelectorAll(".film-strip").forEach((strip) => {
+document.querySelectorAll(".film-strip:not([data-film-picker])").forEach((strip) => {
   const current = strip.querySelector("[aria-current]");
-  if (!current) return;
-  if (strip.scrollWidth > strip.clientWidth) {
+  if (current && strip.scrollWidth > strip.clientWidth) {
     strip.scrollLeft = current.getBoundingClientRect().left - strip.getBoundingClientRect().left - 10;
-  } else if (strip.hasAttribute("data-film-picker")) {
-    const viewport = strip.closest(".film-navigation");
-    const frame = current.getBoundingClientRect();
-    const bounds = viewport.getBoundingClientRect();
-    if (frame.bottom > bounds.bottom) viewport.scrollTop += frame.bottom - bounds.bottom + 12;
   }
 });
