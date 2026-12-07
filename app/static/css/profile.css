@@ -226,11 +226,19 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
 .calendar-ticket dl div:nth-child(2) { background: #f0d7ad; }
 .calendar-ticket dd { margin: 0; font-weight: 650; }
 @media (min-width: 801px) {
+    .work-home .site-header {
+        position: absolute;
+        inset: 0 0 auto auto;
+        z-index: 3;
+        width: auto;
+    }
+    .work-home .work-index { min-height: 100svh; }
+    .work-home .print-station { padding-top: calc(62px + clamp(18px, 4vw, 44px)); }
     .work-home .film-navigation {
         align-self: start;
         width: min(100%, 315px);
         justify-self: start;
-        max-height: clamp(360px, calc(100svh - 80px), 640px);
+        height: 100svh;
         padding: 0 10px;
         overflow: hidden auto;
 
@@ -242,7 +250,8 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
         background: transparent;
         box-shadow: none;
         gap: 0;
-        padding: 10px 10% 18px;
+        min-height: 100%;
+        padding: 0 10% 18px;
         grid-auto-rows: 132px;
         filter: drop-shadow(9px 9px 8px #4e2c2349);
     }
