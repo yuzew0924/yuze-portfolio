@@ -1,4 +1,5 @@
 :root {
+    --display-font: Georgia, 'Times New Roman', serif;
     --paper: #f8f8f5;
     --surface: #fff;
     --ink: #20221e;
@@ -52,7 +53,7 @@ img { display: block; width: 100%; }
 .press { transition: transform 160ms var(--ease-out); }
 .press:active { transform: scale(.97); }
 
-h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+h1, h2 { font-family: var(--display-font); font-weight: 400; }
 h1 { font-size: clamp(3.25rem, 7vw, 7rem); line-height: .98; letter-spacing: -.055em; }
 h2 { font-size: clamp(2.25rem, 5vw, 4.5rem); line-height: 1; letter-spacing: -.04em; }
 p { max-width: 65ch; }
@@ -62,8 +63,9 @@ p { max-width: 65ch; }
     .press:active { transform: none; }
 }
 
-.work-theme { --paper: #f8f5ef; --tint: #eae5dc; }
+.work-theme { --display-font: "Fraunces", Georgia, serif; --paper: #f8f5ef; --tint: #eae5dc; }
 .photography-theme {
+    --display-font: "Baskervville", Georgia, serif;
     --paper: #10141b;
     --surface: #171f2b;
     --ink: #eef3fb;
@@ -73,7 +75,7 @@ p { max-width: 65ch; }
     --tint: #243145;
     color-scheme: dark;
 }
-.site-header .brand { font: 1.6rem/1 Georgia, serif; }
+.site-header .brand { font: 1.6rem/1 var(--display-font); }
 .site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: .38em; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
 .button {

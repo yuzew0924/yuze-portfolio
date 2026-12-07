@@ -4,8 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Ethan Wang{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=3">
-    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=20">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    {% if photo_site|default(false) %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville&amp;display=swap">
+    {% else %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital@0;1&amp;display=swap">
+    {% endif %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
+    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=21">
     {% block head %}{% endblock %}
 </head>
 <body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}{% if home_scene|default(false) %} work-home{% endif %}">
