@@ -38,16 +38,16 @@ if (film) {
       leaving.inert = true;
       tray.append(leaving);
       const exit = leaving.animate(
-        [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(12px)" }],
+        [{ opacity: 1, transform: "translate(0, 0)" }, { opacity: 0, transform: "translate(20px, 12px)" }],
         { duration: 105, easing: "ease-in" },
       );
       exit.finished.then(() => leaving.remove(), () => leaving.remove());
       printing = next.animate(
         [
-          { opacity: 0, transform: "translateY(-42px)", clipPath: "inset(0 0 100% 0)" },
-          { opacity: 1, transform: "translateY(0)", clipPath: "inset(0 0 0 0)" },
+          { opacity: 0, transform: "translateY(-38px) scale(.78, .32)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" },
         ],
-        { duration: 330, easing: "cubic-bezier(.23, 1, .32, 1)" },
+        { duration: 420, delay: 80, fill: "backwards", easing: "cubic-bezier(.23, 1, .32, 1)" },
       );
     }
 

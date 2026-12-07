@@ -21,14 +21,18 @@
 </span>
 {% endmacro %}
 
-{% macro filmstrip(projects, moon, schedules, current='', interactive=false) %}
+{% macro filmstrip(projects, moon, schedules, current='', interactive=false, frame_photos=none) %}
 <nav class="film-navigation" aria-label="Projects">
     <div class="film-strip"{% if interactive %} data-film-picker{% endif %}>
         {% for slug, project in projects.items() %}
         <a class="film-frame" href="{{ url_for('project', slug=slug) }}"
            {% if interactive %} data-project="{{ slug }}" aria-controls="preview-{{ slug }}"{% endif %}
            {% if slug == current %} aria-current="{{ 'true' if interactive else 'page' }}"{% endif %}>
-            {{ frame_art(slug, moon, schedules) }}
+            {% if frame_photos and slug in frame_photos %}
+                <span class="frame-art">{{ photo_image(frame_photos[slug], '', '200px', 'eager') }}</span>
+            {% else %}
+                {{ frame_art(slug, moon, schedules) }}
+            {% endif %}
             <span class="frame-name">{{ project.title }}</span>
         </a>
         {% endfor %}

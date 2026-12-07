@@ -1,6 +1,6 @@
 {% from 'photo.html' import photo_image %}
 
-{% macro schedules_example(schedules, compare=false) %}
+{% macro schedules_example(schedules, compare=false, compact=false) %}
     <section class="schedule-example" aria-label="Illustrative schedule comparison">
         {% if not compare %}
         <div class="option-group" aria-label="Schedule preference" hidden>
@@ -13,6 +13,18 @@
             {% for schedule in schedules %}
             <figure class="schedule-card" {% if not compare %}data-schedule="{{ loop.index0 }}"{% endif %}>
                 <figcaption><strong>{{ schedule.title }}</strong><span>{{ schedule.note }}</span></figcaption>
+                {% if compact %}
+                <div class="calendar-ticket">
+                    <p class="ticket-question">What’s my next class?</p>
+                    <p class="ticket-answer">Your next class is <strong>CS at 9:00 AM.</strong></p>
+                    <p class="ticket-day">Wednesday · sample schedule</p>
+                    <dl>
+                        {% for row in schedule.rows if row[3] %}
+                        <div><dt>{{ row[0] }}</dt><dd>{{ row[3] }}</dd></div>
+                        {% endfor %}
+                    </dl>
+                </div>
+                {% else %}
                 <table aria-label="{{ schedule.title }} sample schedule">
                     <thead><tr><td></td>{% for day in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri') %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
                     <tbody>
@@ -23,6 +35,7 @@
                         {% endfor %}
                     </tbody>
                 </table>
+                {% endif %}
             </figure>
             {% endfor %}
         </div>
@@ -87,10 +100,20 @@
 </section>
 {% endmacro %}
 
-{% macro project_example(slug, schedules, moon_photo, description='') %}
-    {% if slug == 'calendar-agent' %}{{ schedules_example(schedules) }}
+{% macro project_example(slug, schedules, moon_photo, description='', compact=false) %}
+    {% if slug == 'calendar-agent' %}{{ schedules_example(schedules, compact=compact) }}
     {% elif slug == 'uw-major-advisor' %}{{ advisor_example() }}
     {% elif slug == 'lunar-phase-classification' %}{{ moon_example(moon_photo) }}
     {% elif slug == 'jobfolio' %}{{ jobfolio_example() }}
-    {% else %}<p class="preview-description">{{ description }}</p>{% endif %}
+    {% else %}
+    <div class="advisor-example">
+        <details class="source-card" open><summary>Explore the data</summary>
+            <p>{{ description }}</p>
+        </details>
+        <details class="source-card"><summary>Compare models</summary>
+            <p>The project repository contains the analysis and model comparison.</p>
+            <a class="text-link" href="https://github.com/yuzew0924/heart-disease-analysis">Open the analysis</a>
+        </details>
+    </div>
+    {% endif %}
 {% endmacro %}
