@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Ethan Wang{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=3">
-    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=15">
+    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=16">
     {% block head %}{% endblock %}
 </head>
 <body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}{% if home_scene|default(false) %} work-home{% endif %}">
     <header class="site-header">
-        <a href="{{ url_for('profile') }}" class="brand">Ethan Wang</a>
+        {% if not home_scene|default(false) %}<a href="{{ url_for('profile') }}" class="brand">Ethan Wang</a>{% endif %}
         <nav aria-label="Main navigation">
             <span class="site-modes">
             <a href="{{ url_for('profile') }}"{% if not photo_site|default(false) and request.endpoint != 'about' %} aria-current="{{ 'page' if request.endpoint == 'profile' else 'location' }}"{% endif %}>Work</a>
