@@ -1,0 +1,23 @@
+<dialog class="lightbox" aria-label="Full-size photo viewer">
+    <button class="lightbox-close press" type="button" aria-label="Close photo" autofocus>&times;</button>
+    <div class="lightbox-stage">
+        <img class="lightbox-image" alt="">
+        <p class="lightbox-error" role="status" hidden>Couldn’t load this photo.</p>
+        <button class="lightbox-step press" type="button" data-step="-1" aria-label="Previous photo">‹</button>
+        <button class="lightbox-step press" type="button" data-step="1" aria-label="Next photo">›</button>
+    </div>
+    <footer class="lightbox-footer">
+        <p class="lightbox-caption"></p>
+        <p class="lightbox-count" aria-live="polite"></p>
+        <details class="lightbox-details">
+            <summary>Photo details</summary>
+            <p class="lightbox-date"></p>
+            <dl class="moon-camera" hidden>
+                <div><dt>Camera</dt><dd>Sony α7C II</dd></div>
+                <div><dt>Lens</dt><dd>FE 24–240 mm F3.5–6.3 OSS</dd></div>
+                <div><dt>Exposure</dt><dd>240 mm · f/9 · 1/250 s · ISO 100</dd></div>
+            </dl>
+        </details>
+        <a class="text-link lightbox-project" href="{{ url_for('project', slug='lunar-phase-classification') }}" hidden>See classification project</a>
+    </footer>
+</dialog>

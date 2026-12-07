@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ethan Wang{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=2">
+    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=11">
+    {% block head %}{% endblock %}
+</head>
+<body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}">
+    <header class="site-header">
+        <a href="{{ url_for('profile') }}" class="brand">Ethan Wang</a>
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('profile') }}"{% if not photo_site|default(false) and request.endpoint != 'about' %} aria-current="{{ 'page' if request.endpoint == 'profile' else 'location' }}"{% endif %}>Work</a>
+            <a href="{{ url_for('photography') }}"{% if photo_site|default(false) %} aria-current="{{ 'page' if request.endpoint == 'photography' else 'location' }}"{% endif %}>Photography</a>
+            {% if not photo_site|default(false) %}<a href="{{ url_for('about') }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a>{% endif %}
+        </nav>
+    </header>
+    <main id="main-content">{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+        <span>Ethan Wang</span>
+        <nav aria-label="Contact">
+            <a href="mailto:yuzew924@uw.edu">Email</a>
+            <a href="https://github.com/yuzew0924">GitHub</a>
+            {% if request.endpoint == 'about' %}<a href="mailto:yuzew924@uw.edu?subject=R%C3%A9sum%C3%A9%20request">Request résumé</a>{% endif %}
+            <a href="https://www.instagram.com/yuze.w_/">Instagram</a>
+        </nav>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,113 +1,59 @@
-{% from 'photo.html' import photo_image %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ethan Wang</title>
-    <script src="{{ url_for('static', filename='js/home_mode.js') }}" defer></script>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=9">
-</head>
-<body>
-
-<header class="site-header">
-    <a class="brand" href="#home">Ethan Wang</a>
-    <nav aria-label="Main navigation">
-        <a href="#about" data-home-view="tech">About</a>
-        <a href="#projects" data-home-view="tech">Projects</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-    </nav>
-    <div class="home-mode" role="group" aria-label="Homepage mode" hidden>
-        <button type="button" class="press" data-mode="tech" aria-pressed="true">Tech</button>
-        <button type="button" class="press" data-mode="photography" aria-pressed="false">Photography</button>
-    </div>
-</header>
-
-<main id="home">
-
-<section class="hero">
-    <div class="hero-copy">
-        <div data-home-view="tech">
-            <p class="hero-affiliation">Computer Science at the University of Washington</p>
-            <h1>Ethan Wang</h1>
-            <p class="hero-intro">I build projects in AI, robotics, and full-stack development.</p>
-            <div class="hero-actions">
-                <a class="press button button-primary" href="#projects">View My Projects</a>
-                <a class="press button button-secondary" href="#contact">Get In Touch</a>
-            </div>
-        </div>
-        <div data-home-view="photography" hidden>
-            <p class="hero-affiliation">Photography by Ethan Wang</p>
-            <h1>Through my lens</h1>
-            <p class="hero-intro">I photograph night skies, landscapes, and everyday moments.</p>
-            <div class="hero-actions">
-                <a class="press button button-primary" href="{{ url_for('gallery_all') }}">Explore the Gallery</a>
-            </div>
+{% extends 'base.html' %}
+{% from 'project_examples.html' import advisor_example, moon_example, schedules_example %}
+{% block title %}Work — Ethan Wang{% endblock %}
+{% block content %}
+<section class="work-index" aria-label="Selected work">
+    <div class="work-intro">
+        <p class="eyebrow">Computer Science · University of Washington</p>
+        <h1>Ethan Wang</h1>
+        <p class="intro">I build projects in AI, computer vision, and robotics.</p>
+        <div class="work-picker" hidden>
+            <h2>Projects</h2>
+            {% for slug, project in projects.items() %}
+            <button type="button" data-project="{{ slug }}" aria-controls="preview-{{ slug }}" aria-pressed="{{ loop.first|lower }}">{{ project.title }}</button>
+            {% endfor %}
         </div>
     </div>
+    <div class="work-previews">
+        {% for slug, project in projects.items() %}
+        <article id="preview-{{ slug }}" data-preview="{{ slug }}" aria-labelledby="title-{{ slug }}">
+            <header class="preview-heading">
+                <div><h2 id="title-{{ slug }}">{{ project.title }}</h2><p>{{ project.summary }}</p></div>
+                <a class="text-link" href="{{ url_for('project', slug=slug) }}">Project details</a>
+            </header>
+            {% if slug == 'calendar-agent' %}{{ schedules_example(schedules) }}
+            {% elif slug == 'uw-major-advisor' %}{{ advisor_example() }}
+            {% elif slug == 'lunar-phase-classification' %}{{ moon_example(moon_photo) }}
+            {% else %}<p class="preview-description">{{ project.approach }}</p>{% endif %}
+        </article>
+        {% endfor %}
+    </div>
+</section>
+<section class="work-stories" aria-label="More from my portfolio">
+    <article class="story story-wide">
+        <div class="story-copy">
+            <h2>Building around real decisions</h2>
+            <p>Course planning means choosing between feasible schedules and checking which requirements apply. I built two tools to make those decisions easier to inspect.</p>
+            <a class="text-link" href="{{ url_for('project', slug='uw-major-advisor') }}">Read the Advisor case study</a>
+        </div>
+        <div class="story-art" aria-hidden="true">
+            <span>Ask a question</span>
+            <span>Find the relevant UW source</span>
+            <span>Answer with a citation</span>
+        </div>
+    </article>
     {% if moon_photo %}
-    <section class="moon-feature" aria-labelledby="moon-title">
-        <header class="moon-header">
-            <h2 id="moon-title">Same moon, two ways to see it.</h2>
-        </header>
-        <div class="moon-image">
-            {{ photo_image(moon_photo, moon_photo.description, '(max-width: 720px) 90vw, (max-width: 1440px) 43vw, 604px', 'eager', 'high') }}
-            <div class="moon-grid" aria-hidden="true"></div>
+    <article class="story story-moon" id="lunar-project">
+        {{ moon_example(moon_photo) }}
+        <div class="story-copy">
+            <h2>Same moon, two ways to see it</h2>
+            <p>I took this photo and later ran it through my lunar phase classifier.</p>
+            <a class="text-link" href="{{ url_for('project', slug='lunar-phase-classification') }}">See the classification project</a>
         </div>
-        <div class="moon-panels">
-            <div class="moon-panel" data-home-view="photography" hidden>
-                <h3>Through the lens</h3>
-                <p>The moon against a deep blue sky, photographed on <time datetime="{{ moon_photo.date }}">November 2, 2025</time>.</p>
-                <a class="text-link" href="{{ url_for('gallery', category=moon_photo.category) }}">See my night sky photography</a>
-            </div>
-            <div class="moon-panel" data-home-view="tech">
-                <h3>Through the model</h3>
-                <p>I compared a custom CNN with ResNet-18 to classify images into seven lunar phases.</p>
-                <a class="text-link" href="https://github.com/yuzew0924/lunar-phase-classification" target="_blank" rel="noopener noreferrer">Explore the lunar phase project</a>
-            </div>
-        </div>
-    </section>
+    </article>
     {% endif %}
 </section>
-
-
-<section class="section about" id="about" data-home-view="tech"><div class="about-copy"><h2>About Me</h2><p>Hi, I’m Ethan, a Computer Science student at the University of Washington. I’m passionate about building intelligent systems that can make a real impact. I enjoy turning ideas into end-to-end projects, from designing algorithms to building full-stack applications, and I’m especially interested in the intersection of AI, robotics, and real-world decision-making.</p></div><div class="interests"><h3>My Interests</h3><div class="tags"><span>Artificial Intelligence</span><span>Machine Learning</span><span>NLP &amp; Agentic AI</span><span>Computer Vision</span><span>Robotics &amp; Autonomous Systems</span><span>Full-Stack Development</span></div></div></section>
-
-
-<section class="section projects" id="projects" data-home-view="tech"><div class="section-heading"><h2>Selected Projects</h2><a class="text-link" href="https://github.com/yuzew0924" target="_blank" rel="noopener noreferrer">View all projects</a></div><div class="project-grid">
-
-<article class="project-card featured-project"><div class="featured-copy"><h3>Calendar Agent</h3><p>A conversational assistant that generates, ranks, and visualizes conflict-free weekly schedules around a student’s preferences.</p><div class="tags"><span>React</span><span>Python</span><span>OpenAI</span></div><a class="text-link" href="https://courseschedulepilot.vercel.app" target="_blank" rel="noopener noreferrer">Visit live app</a></div>
-<figure class="schedule-preview">
-    <figcaption>Example weekly schedule</figcaption>
-    <table>
-        <thead><tr><td></td><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th></tr></thead>
-        <tbody>
-            <tr><th scope="row">9 AM</th><td class="schedule-block">CS</td><td></td><td class="schedule-block">CS</td><td></td><td class="schedule-block">CS</td></tr>
-            <tr><th scope="row">11 AM</th><td></td><td class="schedule-block math">Math</td><td></td><td class="schedule-block math">Math</td><td></td></tr>
-            <tr><th scope="row">2 PM</th><td></td><td></td><td></td><td class="schedule-block lab">Lab</td><td></td></tr>
-        </tbody>
-    </table>
-</figure>
-</article>
-
-
-<article class="project-card"><h3>UW Major Advisor</h3><p>A chatbot-powered RAG assistant that answers questions about admissions and requirements for the University of Washington.</p><div class="tags"><span>RAG</span><span>Python</span><span>Streamlit</span></div><a class="text-link" href="https://uw-major-advisor.streamlit.app/" target="_blank" rel="noopener noreferrer">Visit live app</a></article>
-
-
-<article class="project-card"><h3>Lunar Phase Classification</h3><p>An image classification study comparing a custom CNN with ResNet-18 transfer learning across seven lunar phases.</p><div class="tags"><span>PyTorch</span><span>CNN</span><span>Computer Vision</span></div><a class="text-link" href="https://github.com/yuzew0924/lunar-phase-classification" target="_blank" rel="noopener noreferrer">Explore repository</a></article>
-
-
-<article class="project-card"><h3>Heart Disease Analysis</h3><p>An exploratory analysis and model comparison using clinical variables to study and predict heart-disease outcomes.</p><div class="tags"><span>Python</span><span>Scikit-learn</span><span>EDA</span></div><a class="text-link" href="https://github.com/yuzew0924/heart-disease-analysis" target="_blank" rel="noopener noreferrer">Explore repository</a></article>
-
-</div></section>
-
-
-<section class="section gallery" id="gallery"><div class="section-heading"><h2>Photography</h2><a class="text-link" href="{{ url_for('gallery_all') }}">View full gallery</a></div><a class="gallery-strip press" href="{{ url_for('gallery_all') }}" aria-label="View full gallery, {{ gallery_entry.count }} photos">{% for img in gallery_entry.covers %}{{ photo_image(img, '', '(max-width: 720px) 44vw, (max-width: 1440px) 22vw, 315px') }}{% endfor %}</a></section>
-
-
-<section class="section contact" id="contact"><div><h2>Let’s Connect</h2><p>I'd love to connect and share ideas, projects, or experiences.</p></div><div class="contact-links"><a class="press" href="mailto:yuzew924@uw.edu"><span><small>Email</small>yuzew924@uw.edu</span></a><a class="press" href="tel:+12065512606"><span><small>Phone</small>(206) 551-2606</span></a><a class="press" href="https://github.com/yuzew0924" target="_blank" rel="noopener noreferrer"><span><small>GitHub</small>@yuzew0924</span></a><a class="press" href="https://www.instagram.com/yuze.w_/" target="_blank" rel="noopener noreferrer"><span><small>Instagram</small>@yuze.w</span></a></div></section>
-
-</main>
-<footer class="site-footer"><span>Ethan Wang</span><a href="#home">Back to top</a></footer>
-</body></html>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/work.js') }}" defer></script>
+{% endblock %}

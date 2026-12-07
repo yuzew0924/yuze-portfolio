@@ -1,0 +1,59 @@
+{% from 'photo.html' import photo_image %}
+
+{% macro schedules_example(schedules, compare=false) %}
+    <section class="schedule-example" aria-label="Illustrative schedule comparison" data-schedules>
+        {% if not compare %}
+        <div class="option-group" aria-label="Schedule preference" hidden>
+            {% for schedule in schedules %}
+            <button class="press" type="button" data-option="{{ loop.index0 }}" aria-pressed="{{ (loop.first)|lower }}">{{ schedule.title }}</button>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="schedule-panels{% if compare %} schedule-comparison{% endif %}">
+            {% for schedule in schedules %}
+            <figure class="schedule-card" {% if not compare %}data-schedule="{{ loop.index0 }}"{% endif %}>
+                <figcaption><strong>{{ schedule.title }}</strong><span>{{ schedule.note }}</span></figcaption>
+                <table aria-label="{{ schedule.title }} sample schedule">
+                    <thead><tr><td></td>{% for day in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri') %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+                    <tbody>
+                        {% for row in schedule.rows %}
+                        <tr><th scope="row">{{ row[0] }}</th>
+                            {% for course in row[1:] %}<td{% if course %} class="course course-{{ course|lower }}"{% endif %}>{{ course }}</td>{% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </figure>
+            {% endfor %}
+        </div>
+    </section>
+{% endmacro %}
+
+{% macro advisor_example() %}
+<div class="advisor-example">
+    <div class="sample-answer">
+        <p class="eyebrow">Sample answer</p>
+        <h3>What are the Informatics prerequisites?</h3>
+        <p>Current UW students need INFO 200, approved courses in programming and statistics, and a separate social sciences course. Finish them by the end of the quarter before you apply. <a href="#advisor-source" class="citation" data-citation aria-label="Show UW source 1">[1]</a></p>
+    </div>
+    <details class="source-card" id="advisor-source">
+        <summary>Cited source</summary>
+        <p>UW Information School · Informatics Prerequisites</p>
+        <blockquote><mark>“In order to be considered for admission, applicants who are current UW students must complete all four prerequisite courses.”</mark></blockquote>
+        <a class="text-link" href="https://ischool.uw.edu/programs/informatics/admissions/prerequisites">Read the UW source</a>
+    </details>
+</div>
+{% endmacro %}
+
+{% macro moon_example(moon_photo) %}
+{% if moon_photo %}
+<figure class="moon-example">
+    {{ photo_image(moon_photo, moon_photo.description, '(max-width: 720px) 92vw, 50vw') }}
+    <figcaption>
+        <strong>Custom CNN prediction</strong>
+        <p>New moon · 60% model score</p>
+        <a class="text-link" href="{{ url_for('album', category='night', photo='DSC06874') }}">View the original photo</a>
+    </figcaption>
+</figure>
+{% endif %}
+{% endmacro %}

@@ -1,75 +1,110 @@
-from flask import Flask, abort, redirect, render_template, url_for
+from pathlib import Path
+
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 from app.photo_loader import add_previews, get_categories, get_images
+from app.projects import PROJECTS, SCHEDULES
 
 app = Flask(__name__)
 
-CATEGORY_LABELS = {
-    "Urban": "Urban & Architecture",
-    "Culture": "Culture & Landmarks",
-    "Nature": "Nature & Wildlife",
-    "Night": "Night Sky",
+COVER_PATHS = {
+    "Night": "Night/DSC06874.webp",
+    "Nature": "Nature/000084040007.webp",
+    "Urban": "Urban/DSC00164.webp",
+    "Aviation": "Aviation/DSC07441.webp",
+    "People": "People/DSC03230.webp",
 }
-
-MOON_PHOTO = "Night/DSC06874.webp"
-GALLERY_COVERS = (
-    "Urban/DSC00164.webp",
-    "Nature/000084040007.webp",
-    "Aviation/DSC07441.webp",
-    "People/DSC03230.webp",
-)
+MOON_PHOTO = COVER_PATHS["Night"]
+MOON_SLUG = Path(MOON_PHOTO).stem
+ABOUT_PHOTO = "Culture/DSC00266.webp"
+PAGE_SIZE = 16
 
 
-@app.route('/')
+def find_photo(path):
+    image = next((image for image in get_images() if image["path"] == path), None)
+    return add_previews([image])[0] if image else None
+
+
+@app.route("/")
 def profile():
+    if request.args.get("mode") == "photography":
+        if request.args.get("photo") == "moon":
+            return redirect(url_for("album", category="night", photo=MOON_SLUG))
+        return redirect(url_for("photography"))
+    if request.args.get("mode") == "tech":
+        return redirect(url_for("profile"))
+    return render_template("profile.html", projects=PROJECTS, schedules=SCHEDULES, moon_photo=find_photo(MOON_PHOTO))
+
+
+@app.route("/work/<slug>")
+def project(slug):
+    if slug not in PROJECTS:
+        abort(404)
+    moon = find_photo(MOON_PHOTO) if slug == "lunar-phase-classification" else None
+    return render_template("project.html", project=PROJECTS[slug], slug=slug, schedules=SCHEDULES, moon_photo=moon)
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html", about_photo=find_photo(ABOUT_PHOTO))
+
+
+@app.route("/photography")
+def photography():
     images = get_images()
     by_path = {image["path"]: image for image in images}
-    moon = by_path.get(MOON_PHOTO)
-    covers = [by_path[path] for path in GALLERY_COVERS if path in by_path]
-    covers.extend(image for image in images[:4] if image not in covers)
-    return render_template(
-        'profile.html',
-        gallery_entry={"covers": add_previews(covers[:4]), "count": len(images)},
-        moon_photo=add_previews([moon])[0] if moon else None,
-    )
+    covers = {}
+    for category, path in COVER_PATHS.items():
+        cover = by_path.get(path) or next((image for image in images if image["category"] == category), None)
+        if cover:
+            covers[category] = add_previews([cover])[0]
+    return render_template("photography.html", covers=covers, moon_photo=covers.get("Night"))
 
 
-@app.route('/profile')
-def legacy_profile():
-    return redirect(url_for('profile'), code=301)
-
-
-@app.route('/gallery/<category>')
-def gallery(category):
-    img_list = get_images()
-    categories = get_categories(img_list)
-    if category not in categories:
+@app.route("/photography/<category>")
+def album(category):
+    images = get_images()
+    available = {name.lower(): name for name in get_categories(images)}
+    if category not in available and category != "all":
         abort(404)
 
-    category_images = [image for image in img_list if image["category"] == category]
+    category_name = available.get(category, "All photos")
+    photos = [image for image in images if category == "all" or image["category"] == category_name]
+    if category == "night":
+        photos.sort(key=lambda image: image["path"] != MOON_PHOTO)
+
+    page = max(1, request.args.get("page", 1, type=int))
+    visible_count = page * PAGE_SIZE
+    requested_photo = request.args.get("photo")
+    if requested_photo:
+        for index, image in enumerate(photos):
+            if Path(image["filename"]).stem == requested_photo:
+                visible_count = max(visible_count, (index // PAGE_SIZE + 1) * PAGE_SIZE)
+                break
+
+    nav_categories = list(dict.fromkeys([*COVER_PATHS, *available.values()]))
     return render_template(
-        'gallery.html',
-        categories=categories,
-        category_labels=CATEGORY_LABELS,
-        current_category=category,
-        current_category_label=CATEGORY_LABELS.get(category, category),
-        img_list=add_previews(category_images),
+        "gallery.html",
+        category=category,
+        category_name=category_name,
+        categories=[name for name in nav_categories if name.lower() in available],
+        photos=add_previews(photos[:visible_count]),
+        photo_count=len(photos),
+        next_page=visible_count // PAGE_SIZE + 1 if visible_count < len(photos) else None,
+        moon_path=MOON_PHOTO,
     )
 
 
-@app.route('/gallery')
-def gallery_all():
-    img_list = get_images()
-    categories = get_categories(img_list)
-    return render_template(
-        'gallery.html',
-        categories=categories,
-        category_labels=CATEGORY_LABELS,
-        current_category='All Photos',
-        current_category_label='All Photos',
-        img_list=add_previews(img_list),
-    )
+@app.route("/profile")
+def legacy_profile():
+    return redirect(url_for("profile"), code=301)
 
 
-if __name__ == '__main__':
+@app.route("/gallery")
+@app.route("/gallery/<category>")
+def legacy_gallery(category="all"):
+    return redirect(url_for("album", category=category.lower(), **request.args.to_dict()), code=301)
+
+
+if __name__ == "__main__":
     app.run()

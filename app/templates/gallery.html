@@ -1,70 +1,40 @@
+{% extends 'base.html' %}
 {% from 'photo.html' import photo_image %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ current_category_label }} — Ethan Wang</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}?v=5">
-</head>
-<body>
-    <header class="site-header" id="top">
-        <a class="brand" href="{{ url_for('profile') }}">Ethan Wang</a>
-        <nav aria-label="Main navigation">
-            <a href="{{ url_for('profile') }}">Portfolio</a>
-        </nav>
-    </header>
-    <main>
-        <header class="gallery-header">
-            <p class="gallery-label">Photography</p>
-            <div class="gallery-title-row">
-                <h1>{{ current_category_label }}</h1>
-                <p class="photo-count">{{ img_list|length }} {{ 'photo' if img_list|length == 1 else 'photos' }}</p>
-            </div>
-            <nav class="collection-switcher" aria-label="Gallery collections">
-                <a class="press" href="{{ url_for('gallery_all') }}"{% if current_category == 'All Photos' %} aria-current="page"{% endif %}>All Photos</a>
-                {% for category in categories %}
-                <a class="press" href="{{ url_for('gallery', category=category) }}"{% if category == current_category %} aria-current="page"{% endif %}>{{ category_labels.get(category, category) }}</a>
-                {% endfor %}
-            </nav>
-        </header>
-        {% if img_list %}
-        <div class="photo-grid">
-            {% for img in img_list %}
-            <figure>
-                {% set category_label = category_labels.get(img.category, img.category) %}
-                {% set description = img.description or (category_label ~ ' photograph from ' ~ img.date) %}
-                <button class="photo-open press" type="button"
-                        aria-label="Enlarge photo {{ loop.index }}: {{ description }}"
-                        data-full-src="{{ url_for('static', filename='images/' ~ img.path) }}"
-                        data-description="{{ description }}">
-                    {{ photo_image(img, '', '(max-width: 480px) 90vw, (max-width: 850px) 44vw, (max-width: 1440px) 29vw, 420px', 'eager' if loop.index <= 3 else 'lazy') }}
-                </button>
-                <figcaption class="photo-caption">
-                    <span>{{ category_labels.get(img.category, img.category) }}</span>
-                    <span>{{ img.date }}</span>
-                </figcaption>
-            </figure>
-            {% endfor %}
-        </div>
-        {% else %}
-        <p class="empty-gallery">No photos in this collection yet.</p>
-        {% endif %}
-    </main>
-    <footer class="site-footer"><a href="{{ url_for('profile') }}">Portfolio</a><a href="#top">Back to top</a></footer>
-    <dialog class="lightbox" aria-label="Full-size photo viewer">
-        <button class="lightbox-close press" type="button" aria-label="Close full-size photo" autofocus>&times;</button>
-        <div class="lightbox-stage">
-            <img class="lightbox-image" alt="">
-            <p class="lightbox-error" role="status" hidden>Couldn’t load this photo.</p>
-        </div>
-        <div class="lightbox-toolbar">
-            <button class="lightbox-step press" type="button" data-step="-1">Previous</button>
-            <p class="lightbox-count" aria-live="polite"></p>
-            <button class="lightbox-step press" type="button" data-step="1">Next</button>
-        </div>
-    </dialog>
-    <script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=3" defer></script>
-</body>
-</html>
+{% set photo_site = true %}
+{% set stylesheet = 'css/gallery.css' %}
+{% block title %}{{ category_name }} — Ethan Wang{% endblock %}
+{% block content %}
+<header class="gallery-header">
+    <div><h1>{{ category_name }}</h1><p>{{ photo_count }} {{ 'photo' if photo_count == 1 else 'photos' }}</p></div>
+    <nav class="collection-switcher" aria-label="Albums">
+        <a href="{{ url_for('album', category='all') }}"{% if category == 'all' %} aria-current="page"{% endif %}>All</a>
+        {% for name in categories %}
+        <a href="{{ url_for('album', category=name|lower) }}"{% if category == name|lower %} aria-current="page"{% endif %}>{{ name }}</a>
+        {% endfor %}
+    </nav>
+</header>
+{% if photos %}
+<div class="photo-grid" id="album-grid">
+    {% for photo in photos %}
+    {% set description = photo.description or (photo.category ~ ' photograph from ' ~ photo.date) %}
+    <button class="photo-open press" type="button"
+            aria-label="Enlarge photo {{ loop.index }}: {{ description }}"
+            data-full-src="{{ url_for('static', filename='images/' ~ photo.path) }}"
+            data-description="{{ description }}" data-date="{{ photo.date }}" data-photo-id="{{ photo.filename.rsplit('.', 1)[0] }}"
+            {% if photo.path == moon_path %} data-moon{% endif %}>
+        {{ photo_image(photo, '', '(max-width: 680px) 45vw, (max-width: 1440px) 22vw, 315px', 'eager' if loop.index <= 4 else 'lazy') }}
+    </button>
+    {% endfor %}
+</div>
+<div class="album-pagination">
+    {% if next_page %}<a class="button press" data-load-more href="{{ url_for('album', category=category, page=next_page) }}">Load more</a>{% endif %}
+    <p role="status">{{ photos|length }} of {{ photo_count }} photos</p>
+</div>
+{% else %}
+<p class="empty-gallery">No photos in this album yet.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% include 'lightbox.html' %}
+<script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=5" defer></script>
+{% endblock %}

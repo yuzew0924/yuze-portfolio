@@ -61,3 +61,28 @@ p { max-width: 65ch; }
     .press { transition: none; }
     .press:active { transform: none; }
 }
+
+.work-theme { --paper: #f8f5ef; --tint: #eae5dc; }
+.photography-theme {
+    --paper: #10141b;
+    --surface: #171f2b;
+    --ink: #eef3fb;
+    --muted: #bdc8d8;
+    --line: #354354;
+    --accent: #cbdfff;
+    --tint: #243145;
+    color-scheme: dark;
+}
+.site-header .brand { font: 1.6rem/1 Georgia, serif; }
+.site-header nav a[aria-current] { text-decoration: underline; text-underline-offset: .38em; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--paper);
+    font-weight: 650;
+}

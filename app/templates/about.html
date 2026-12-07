@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from 'photo.html' import photo_image %}
+{% block title %}About — Ethan Wang{% endblock %}
+{% block content %}
+<article class="about-page">
+    <div class="about-intro">
+        <div>
+            <h1>About</h1>
+            <p class="intro">I’m Ethan, a computer science student at the University of Washington. I enjoy building things that help people make decisions and exploring how machines perceive the world.</p>
+            <p>That curiosity is what draws me toward robotics. I’m interested in how a robot makes sense of its surroundings and uses what it sees to plan its next move.</p>
+        </div>
+        {% if about_photo %}
+        <figure>{{ photo_image(about_photo, about_photo.description, '(max-width: 720px) 90vw, 43vw', 'eager') }}</figure>
+        {% endif %}
+    </div>
+    <section class="detail-notes">
+        <h2>What I work on</h2>
+        <p>At UW, questions about course planning led me to build <a href="{{ url_for('project', slug='calendar-agent') }}">Calendar Agent</a> and <a href="{{ url_for('project', slug='uw-major-advisor') }}">UW Major Advisor</a>. My <a href="{{ url_for('project', slug='lunar-phase-classification') }}">lunar phase project</a> gave me a way to connect computer vision with my interest in photographing the night sky.</p>
+    </section>
+</article>
+{% endblock %}
