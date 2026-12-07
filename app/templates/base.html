@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Ethan Wang{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=3">
-    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=17">
+    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=18">
     {% block head %}{% endblock %}
 </head>
 <body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}{% if home_scene|default(false) %} work-home{% endif %}">
@@ -20,14 +20,7 @@
         </nav>
     </header>
     <main id="main-content">{% block content %}{% endblock %}</main>
-    <footer class="site-footer">
-        <span>Ethan Wang</span>
-        <nav aria-label="Contact">
-            <a href="mailto:yuzew924@uw.edu">Email</a>
-            <a href="https://github.com/yuzew0924">GitHub</a>
-            <a href="https://www.instagram.com/yuze.w_/">Instagram</a>
-        </nav>
-    </footer>
+    {% if not home_scene|default(false) %}{% include 'contact_footer.html' %}{% endif %}
     {% block scripts %}{% endblock %}
 </body>
 </html>

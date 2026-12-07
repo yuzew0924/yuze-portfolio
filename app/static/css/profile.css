@@ -184,11 +184,14 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
     isolation: isolate;
     position: relative;
     grid-template-columns: minmax(135px, .94fr) minmax(115px, .54fr) minmax(260px, 2.35fr);
-    gap: clamp(13px, 3vw, 40px);
+    grid-template-areas: "film intro station" "film footer footer";
+    column-gap: clamp(13px, 3vw, 40px);
+    row-gap: 0;
     min-height: max(615px, calc(100svh - 62px));
     padding: 0 var(--gutter) 0 clamp(8px, 1.5vw, 24px);
     overflow: hidden;
 }
+.work-home .work-index > .site-footer { grid-area: footer; width: 100%; align-self: end; }
 .work-home .work-intro { z-index: 1; }
 .work-home .work-intro h1 { font: italic clamp(2rem, 4.2vw, 3.65rem)/1 Georgia, serif; }
 .work-home .work-intro .intro { font: .95rem/1.55 system-ui, sans-serif; max-width: 21ch; }
@@ -197,16 +200,55 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
     padding-top: clamp(18px, 4vw, 44px);
     padding-bottom: 14px;
 }
-.work-home .instant-camera { width: min(84%, 480px); }
-.work-home .print-tray { margin-top: clamp(-46px, -3.2vw, -18px); width: min(100%, 860px); margin-inline: auto; }
-.work-home .project-print {
-    background: linear-gradient(105deg, #e9ddcd, #fffbf0 20%, #faf2e4 83%, #e7d9c4);
-    border-radius: 1px 1px 10px 10px;
-    transform-origin: top center;
-    padding: clamp(17px, 2.8vw, 29px);
-    padding-top: clamp(25px, 4vw, 45px);
-    box-shadow: 0 14px 24px #49331f45, inset 0 2px 3px #a390753b;
+.work-home .print-station { container-type: inline-size; }
+.work-home .camera-head, .work-home .print-tray {
+    --camera-width: min(76cqi, 370px);
 }
+.camera-head {
+    position: relative;
+    z-index: 2;
+    width: var(--camera-width);
+    margin-inline: auto;
+    filter: drop-shadow(4px 8px 8px #4d321943);
+}
+.work-home .instant-camera {
+    width: 100%;
+    filter: none;
+    /* Open the lower part of the photographed slot so the moving paper shows through. */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 85% 100%, 85% 87%, 10% 87%, 10% 100%, 0 100%);
+}
+.work-home .print-tray {
+    --slot-center: calc(50% - var(--camera-width) * .025);
+    --slot-half: calc(var(--camera-width) * .375);
+    margin: calc(var(--camera-width) * -.063) auto 0;
+    width: min(100%, 860px);
+    padding-inline: 0;
+    filter: drop-shadow(0 9px 9px #49331f3d);
+}
+.work-home .project-print {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform-origin: var(--slot-center) top;
+    padding: clamp(57px, 8cqi, 94px) clamp(18px, 4cqi, 48px) 30px;
+}
+.work-home .project-print::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, #e9ddcd, #fffbf0 20%, #faf2e4 83%, #e7d9c4);
+    clip-path: polygon(
+        calc(var(--slot-center) - var(--slot-half)) 0,
+        calc(var(--slot-center) + var(--slot-half)) 0,
+        calc(var(--slot-center) + var(--slot-half)) calc(var(--camera-width) * .063),
+        100% clamp(54px, 7cqi, 85px), 100% 100%, 0 100%, 0 clamp(54px, 7cqi, 85px),
+        calc(var(--slot-center) - var(--slot-half)) calc(var(--camera-width) * .063)
+    );
+}
+.work-home .project-print.print-leaving { position: absolute; inset-inline: 0; }
 .work-home .preview-heading { margin-bottom: 12px; display: block; }
 .work-home .preview-heading h2 { font-size: clamp(1.8rem, 3.4vw, 3.3rem); }
 .work-home .preview-heading p { font-size: 1rem; }
@@ -235,10 +277,10 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
     .work-home .work-index { min-height: 100svh; }
     .work-home .print-station { padding-top: calc(62px + clamp(18px, 4vw, 44px)); }
     .work-home .film-navigation {
-        align-self: start;
+        align-self: stretch;
         width: min(100%, 315px);
         justify-self: start;
-        height: 100svh;
+        contain: size;
         padding: 0 10px;
         overflow: hidden auto;
 
@@ -299,7 +341,7 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
     .work-home .film-frame[aria-current] { border-color: #ffca6d; box-shadow: 0 0 9px 3px #ffb84cbd; z-index: 1; }
 }
 @media (max-width: 800px) {
-    .work-home .work-index { grid-template-columns: minmax(0, 1fr); padding: 18px var(--gutter); }
+    .work-home .work-index { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "film" "station" "footer"; gap: 18px; padding: 18px var(--gutter) 0; }
     .work-home .work-intro h1 { margin-top: 0; }
     .work-home .work-intro .intro { max-width: none; }
     .work-home .work-intro::after { display: none; }
@@ -310,24 +352,7 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
 @media (min-width: 801px) {
     .work-home .frame-art { min-height: 0; }
     .work-home .frame-art img { width: 100%; height: 100%; object-fit: cover; }
-    .work-home .project-print {
-        position: relative;
-        isolation: isolate;
-        background: transparent;
-        border: 0;
-        box-shadow: none;
-        padding: clamp(48px, 4vw, 62px) clamp(22px, 3vw, 48px) 30px;
-    }
-    .work-home .project-print::before {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: linear-gradient(105deg, #e9ddcd, #fffbf0 20%, #faf2e4 83%, #e7d9c4);
-        clip-path: polygon(15% 0, 85% 0, 100% 42px, 100% 100%, 0 100%, 0 42px);
-    }
-    .work-home .project-print.print-leaving { position: absolute; }
-    .work-home .print-tray { filter: drop-shadow(0 9px 9px #49331f3d); }
+
 }
 
 .film-more {

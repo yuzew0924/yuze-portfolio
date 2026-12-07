@@ -11,7 +11,9 @@
     </div>
     {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos) }}
     <div class="print-station">
-        <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">
+        <div class="camera-head">
+            <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">
+        </div>
         <div class="print-tray" id="work-print" aria-label="Project preview">
             {% for slug, project in projects.items() %}
             <article class="project-print" id="preview-{{ slug }}" data-preview="{{ slug }}" aria-labelledby="title-{{ slug }}"{% if slug != selected %} hidden{% endif %}>
@@ -24,6 +26,7 @@
             {% endfor %}
         </div>
     </div>
+    {% include 'contact_footer.html' %}
 </section>
 {% endblock %}
 {% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=4" defer></script>{% endblock %}
