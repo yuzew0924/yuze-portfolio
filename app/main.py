@@ -11,7 +11,7 @@ CATEGORY_LABELS = {
     "Night": "Night Sky",
 }
 
-HERO_PHOTO = "Landscapes/000084040020.webp"
+MOON_PHOTO = "Night/DSC06874.webp"
 GALLERY_COVERS = (
     "Urban/DSC00164.webp",
     "Nature/000084040007.webp",
@@ -24,13 +24,13 @@ GALLERY_COVERS = (
 def profile():
     images = get_images()
     by_path = {image["path"]: image for image in images}
-    hero = by_path.get(HERO_PHOTO, images[0] if images else None)
+    moon = by_path.get(MOON_PHOTO)
     covers = [by_path[path] for path in GALLERY_COVERS if path in by_path]
     covers.extend(image for image in images[:4] if image not in covers)
     return render_template(
         'profile.html',
         gallery_entry={"covers": add_previews(covers[:4]), "count": len(images)},
-        hero_image=add_previews([hero])[0] if hero else None,
+        moon_photo=add_previews([moon])[0] if moon else None,
     )
 
 
