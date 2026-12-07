@@ -37,27 +37,6 @@
     line-height: 1.08;
     text-wrap: balance;
 }
-.moon-tabs {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 14px;
-    padding: 3px;
-    border-radius: 24px;
-    background: #ffffff12;
-}
-.moon-tabs button {
-    min-height: 44px;
-    padding: 6px 14px;
-    border: 0;
-    border-radius: 24px;
-    background: transparent;
-    color: inherit;
-    font-size: .875rem;
-    font-weight: 650;
-    cursor: pointer;
-}
-.moon-tabs button[aria-selected="true"] { background: #f6f8fb; color: #151c27; }
 .moon-feature :focus-visible { outline-color: #c5e5ff; outline-offset: 2px; }
 
 .moon-image { position: relative; background: #25394b; }
@@ -73,10 +52,8 @@
     pointer-events: none;
     transition: opacity 180ms var(--ease-out);
 }
-.moon-feature[data-view="tech"] .moon-grid { opacity: 1; }
+body:not([data-mode="photography"]) .moon-grid { opacity: 1; }
 .moon-panels { display: grid; }
-.moon-feature[data-view] .moon-panel { grid-area: 1 / 1; }
-.moon-panel[aria-hidden="true"] { visibility: hidden; }
 .moon-panel h3 { font-size: 1.125rem; }
 .moon-panel p { color: #c9d3e0; margin-top: 4px; }
 .moon-panel .text-link { color: #deecff; }
@@ -156,3 +133,42 @@
     .featured-project { grid-template-columns: 1fr; padding-inline: clamp(12px, 4vw, 24px); }
     .schedule-preview th:first-child { width: 2.35rem; }
 }
+
+.home-mode {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+}
+.home-mode button {
+    min-height: 44px;
+    padding: 5px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 650;
+    cursor: pointer;
+}
+.home-mode button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--paper);
+}
+body[data-mode="photography"] {
+    --paper: #10151e;
+    --surface: #17202d;
+    --ink: #f4f7fc;
+    --muted: #bac7da;
+    --line: #374559;
+    --accent: #c3daff;
+    --tint: #222f43;
+    color-scheme: dark;
+}
+body[data-mode="photography"] .button-primary {
+    background: var(--accent);
+    color: var(--paper);
+}
+body[data-mode="photography"] .button-primary:hover { background: #dbe8ff; }
+body[data-mode="photography"] .contact-links a:hover { background: #30415c; }

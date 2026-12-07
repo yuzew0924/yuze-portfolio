@@ -4,47 +4,64 @@
 <head>
     <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ethan Wang</title>
+    <script src="{{ url_for('static', filename='js/home_mode.js') }}" defer></script>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}?v=9">
 </head>
 <body>
 
-<header class="site-header"><a class="brand" href="#home">Ethan Wang</a>
-<nav aria-label="Main navigation"><a href="#about">About</a><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<header class="site-header">
+    <a class="brand" href="#home">Ethan Wang</a>
+    <nav aria-label="Main navigation">
+        <a href="#about" data-home-view="tech">About</a>
+        <a href="#projects" data-home-view="tech">Projects</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="home-mode" role="group" aria-label="Homepage mode" hidden>
+        <button type="button" class="press" data-mode="tech" aria-pressed="true">Tech</button>
+        <button type="button" class="press" data-mode="photography" aria-pressed="false">Photography</button>
+    </div>
 </header>
 
-<main>
+<main id="home">
 
-<section class="hero" id="home">
+<section class="hero">
     <div class="hero-copy">
-        <p class="hero-affiliation">Computer Science at the University of Washington</p>
-        <h1>Ethan Wang</h1>
-        <p class="hero-intro">I build projects in AI, robotics, and full-stack development.</p>
-        <div class="hero-actions">
-            <a class="press button button-primary" href="#projects">View My Projects</a>
-            <a class="press button button-secondary" href="#contact">Get In Touch</a>
+        <div data-home-view="tech">
+            <p class="hero-affiliation">Computer Science at the University of Washington</p>
+            <h1>Ethan Wang</h1>
+            <p class="hero-intro">I build projects in AI, robotics, and full-stack development.</p>
+            <div class="hero-actions">
+                <a class="press button button-primary" href="#projects">View My Projects</a>
+                <a class="press button button-secondary" href="#contact">Get In Touch</a>
+            </div>
+        </div>
+        <div data-home-view="photography" hidden>
+            <p class="hero-affiliation">Photography by Ethan Wang</p>
+            <h1>Through my lens</h1>
+            <p class="hero-intro">I photograph night skies, landscapes, and everyday moments.</p>
+            <div class="hero-actions">
+                <a class="press button button-primary" href="{{ url_for('gallery_all') }}">Explore the Gallery</a>
+            </div>
         </div>
     </div>
     {% if moon_photo %}
     <section class="moon-feature" aria-labelledby="moon-title">
         <header class="moon-header">
             <h2 id="moon-title">Same moon, two ways to see it.</h2>
-            <div class="moon-tabs" aria-label="Perspective" hidden>
-                <button class="press" type="button" id="moon-photo-tab" aria-controls="moon-photo-panel" data-view="photography">Photography</button>
-                <button class="press" type="button" id="moon-tech-tab" aria-controls="moon-tech-panel" data-view="tech">Tech</button>
-            </div>
         </header>
         <div class="moon-image">
             {{ photo_image(moon_photo, moon_photo.description, '(max-width: 720px) 90vw, (max-width: 1440px) 43vw, 604px', 'eager', 'high') }}
             <div class="moon-grid" aria-hidden="true"></div>
         </div>
         <div class="moon-panels">
-            <div class="moon-panel" id="moon-photo-panel">
+            <div class="moon-panel" data-home-view="photography" hidden>
                 <h3>Through the lens</h3>
                 <p>The moon against a deep blue sky, photographed on <time datetime="{{ moon_photo.date }}">November 2, 2025</time>.</p>
                 <a class="text-link" href="{{ url_for('gallery', category=moon_photo.category) }}">See my night sky photography</a>
             </div>
-            <div class="moon-panel" id="moon-tech-panel">
+            <div class="moon-panel" data-home-view="tech">
                 <h3>Through the model</h3>
                 <p>I compared a custom CNN with ResNet-18 to classify images into seven lunar phases.</p>
                 <a class="text-link" href="https://github.com/yuzew0924/lunar-phase-classification" target="_blank" rel="noopener noreferrer">Explore the lunar phase project</a>
@@ -55,10 +72,10 @@
 </section>
 
 
-<section class="section about" id="about"><div class="about-copy"><h2>About Me</h2><p>Hi, I’m Ethan, a Computer Science student at the University of Washington. I’m passionate about building intelligent systems that can make a real impact. I enjoy turning ideas into end-to-end projects, from designing algorithms to building full-stack applications, and I’m especially interested in the intersection of AI, robotics, and real-world decision-making.</p></div><div class="interests"><h3>My Interests</h3><div class="tags"><span>Artificial Intelligence</span><span>Machine Learning</span><span>NLP &amp; Agentic AI</span><span>Computer Vision</span><span>Robotics &amp; Autonomous Systems</span><span>Full-Stack Development</span></div></div></section>
+<section class="section about" id="about" data-home-view="tech"><div class="about-copy"><h2>About Me</h2><p>Hi, I’m Ethan, a Computer Science student at the University of Washington. I’m passionate about building intelligent systems that can make a real impact. I enjoy turning ideas into end-to-end projects, from designing algorithms to building full-stack applications, and I’m especially interested in the intersection of AI, robotics, and real-world decision-making.</p></div><div class="interests"><h3>My Interests</h3><div class="tags"><span>Artificial Intelligence</span><span>Machine Learning</span><span>NLP &amp; Agentic AI</span><span>Computer Vision</span><span>Robotics &amp; Autonomous Systems</span><span>Full-Stack Development</span></div></div></section>
 
 
-<section class="section projects" id="projects"><div class="section-heading"><h2>Selected Projects</h2><a class="text-link" href="https://github.com/yuzew0924" target="_blank" rel="noopener noreferrer">View all projects</a></div><div class="project-grid">
+<section class="section projects" id="projects" data-home-view="tech"><div class="section-heading"><h2>Selected Projects</h2><a class="text-link" href="https://github.com/yuzew0924" target="_blank" rel="noopener noreferrer">View all projects</a></div><div class="project-grid">
 
 <article class="project-card featured-project"><div class="featured-copy"><h3>Calendar Agent</h3><p>A conversational assistant that generates, ranks, and visualizes conflict-free weekly schedules around a student’s preferences.</p><div class="tags"><span>React</span><span>Python</span><span>OpenAI</span></div><a class="text-link" href="https://courseschedulepilot.vercel.app" target="_blank" rel="noopener noreferrer">Visit live app</a></div>
 <figure class="schedule-preview">
@@ -93,5 +110,4 @@
 
 </main>
 <footer class="site-footer"><span>Ethan Wang</span><a href="#home">Back to top</a></footer>
-{% if moon_photo %}<script src="{{ url_for('static', filename='js/moon_views.js') }}" defer></script>{% endif %}
 </body></html>
