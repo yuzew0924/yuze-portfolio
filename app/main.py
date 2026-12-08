@@ -19,9 +19,7 @@ MOON_SLUG = Path(MOON_PHOTO).stem
 ABOUT_PHOTO = "Culture/DSC00266.webp"
 PAGE_SIZE = 16
 WORK_FRAME_PATHS = {
-    "calendar-agent": "Urban/DSC00164.webp",
     "uw-major-advisor": "Culture/DSC00266.webp",
-    "jobfolio": "Aviation/DSC07441.webp",
     "lunar-phase-classification": MOON_PHOTO,
     "heart-disease-analysis": "Landscapes/000084040020.webp",
 }
@@ -46,9 +44,9 @@ def profile():
         return redirect(url_for("photography"))
     if request.args.get("mode") == "tech":
         return redirect(url_for("profile"))
-    selected = request.args.get("project", "calendar-agent")
+    selected = request.args.get("project")
     if selected not in PROJECTS:
-        selected = "calendar-agent"
+        selected = None
     images = {image["path"]: image for image in get_images()}
     frames = {slug: images[path] for slug, path in WORK_FRAME_PATHS.items() if path in images}
     add_previews(frames.values())

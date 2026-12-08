@@ -1,11 +1,11 @@
 const film = document.querySelector("[data-film-picker]");
 
 if (film) {
-  const frames = [...film.querySelectorAll("[data-project]")];
   const prints = new Map(
     [...document.querySelectorAll("[data-preview]")].map((print) => [print.dataset.preview, print]),
   );
   const tray = document.getElementById("work-print");
+  const instruction = document.querySelector(".print-instruction");
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let printing = null;
 
@@ -22,7 +22,8 @@ if (film) {
     printing?.cancel();
     film.querySelector("[aria-current]")?.removeAttribute("aria-current");
     frame.setAttribute("aria-current", "true");
-    previous.hidden = true;
+    if (previous) previous.hidden = true;
+    instruction.hidden = true;
     next.hidden = false;
 
     const url = new URL(location.href);
@@ -30,21 +31,23 @@ if (film) {
     history.replaceState(history.state, "", url);
 
     if (!reduceMotion.matches) {
-      const leaving = previous.cloneNode(true);
-      leaving.hidden = false;
-      leaving.removeAttribute("id");
-      leaving.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
-      leaving.classList.add("print-leaving");
-      leaving.inert = true;
-      tray.append(leaving);
-      const exit = leaving.animate(
-        [{ opacity: 1, transform: "translate(0, 0)" }, { opacity: 0, transform: "translate(20px, 12px)" }],
-        { duration: 105, easing: "ease-in" },
-      );
-      exit.finished.then(() => leaving.remove(), () => leaving.remove());
+      if (previous) {
+        const leaving = previous.cloneNode(true);
+        leaving.hidden = false;
+        leaving.removeAttribute("id");
+        leaving.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+        leaving.classList.add("print-leaving");
+        leaving.inert = true;
+        tray.append(leaving);
+        const exit = leaving.animate(
+          [{ opacity: 1, transform: "translate(0, 0)" }, { opacity: 0, transform: "translate(20px, 12px)" }],
+          { duration: 105, easing: "ease-in" },
+        );
+        exit.finished.then(() => leaving.remove(), () => leaving.remove());
+      }
       printing = next.animate(
         [
-          { opacity: 0, transform: "translateY(-38px) scale(.78, .32)" },
+          { opacity: 0, transform: "translateY(-22px) scaleY(.65)" },
           { opacity: 1, transform: "translateY(0) scale(1)" },
         ],
         { duration: 420, delay: 80, fill: "backwards", easing: "cubic-bezier(.23, 1, .32, 1)" },
