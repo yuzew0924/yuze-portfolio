@@ -5,10 +5,6 @@
 {% block title %}Work — Ethan Wang{% endblock %}
 {% block content %}
 <section class="work-index" aria-label="Selected work">
-    <div class="work-intro">
-        <h1>Work</h1>
-        <p class="intro">Projects in AI, computer vision, and robotics.</p>
-    </div>
     {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos, film_photos=film_photos) }}
     <div class="print-station">
         <div class="camera-head">
