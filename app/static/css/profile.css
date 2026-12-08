@@ -371,9 +371,54 @@ body.work-home {
     margin-top: 14px;
     font: italic clamp(1.05rem, 1.55vw, 1.5rem)/1.4 var(--display-font);
 }
-.work-home .print-tray { width: min(100%, 500px); margin: -3px 0 0; padding-inline: 3%; }
-.work-home .project-print { transform-origin: top center; border-radius: 0 0 4px 4px; }
-.work-home .project-print .advisor-example, .work-home .project-print .moon-example { grid-template-columns: minmax(0, 1fr); }
+.work-home .print-station { container-type: inline-size; }
+.work-home .print-tray {
+    --printer-width: min(100cqi, 500px);
+    --slot-center: 52.75%;
+    --slot-half: 41.75%;
+    --slot-overlap: calc(var(--printer-width) * .0875);
+    width: var(--printer-width);
+    margin: 0;
+    padding-inline: 0;
+    filter: drop-shadow(0 9px 9px #49331f3d);
+}
+.work-home .print-tray:has(.project-print:not([hidden])) {
+    margin-top: calc(-1 * var(--slot-overlap));
+}
+.work-home .project-print {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform-origin: var(--slot-center) top;
+    padding: clamp(65px, 13cqi, 100px) clamp(18px, 4cqi, 48px) 30px;
+}
+.work-home .project-print::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, #e9ddcd, #fffbf0 20%, #faf2e4 83%, #e7d9c4);
+    clip-path: polygon(
+        calc(var(--slot-center) - var(--slot-half)) 0,
+        calc(var(--slot-center) + var(--slot-half)) 0,
+        calc(var(--slot-center) + var(--slot-half)) var(--slot-overlap),
+        100% clamp(54px, 7cqi, 85px), 100% 100%, 0 100%, 0 clamp(54px, 7cqi, 85px),
+        calc(var(--slot-center) - var(--slot-half)) var(--slot-overlap)
+    );
+}
+.work-home .project-print.print-leaving { position: absolute; inset-inline: 0; }
+.work-home .preview-heading { margin-bottom: 12px; display: block; }
+.work-home .preview-heading h2 { font-size: clamp(1.8rem, 3.4vw, 3.3rem); }
+.work-home .preview-heading p { font-size: 1rem; }
+.work-home .preview-heading .text-link { min-height: 38px; font-size: .875rem; text-decoration: underline; text-underline-offset: .24em; }
+.work-home .project-print .advisor-example, .work-home .project-print .moon-example,
+.work-home .project-print .board-columns { grid-template-columns: minmax(0, 1fr); }
+.work-home .project-print .moon-example img { max-height: 190px; }
+.work-home .project-print .option-group button { font-size: .8rem; min-height: 44px; padding-inline: 10px; }
+.work-home .schedule-card { background: transparent; border-top: 1px solid #d9cbb4; padding-inline: 0; }
+.work-home .schedule-card figcaption { font-size: .875rem; }
 
 @media (max-width: 800px) {
     .work-home .work-index {

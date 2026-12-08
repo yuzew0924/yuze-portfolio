@@ -47,7 +47,7 @@ if (film) {
       }
       printing = next.animate(
         [
-          { opacity: 0, transform: "translateY(-22px) scaleY(.65)" },
+          { opacity: 0, transform: "translateY(-38px) scale(.78, .32)" },
           { opacity: 1, transform: "translateY(0) scale(1)" },
         ],
         { duration: 420, delay: 80, fill: "backwards", easing: "cubic-bezier(.23, 1, .32, 1)" },
