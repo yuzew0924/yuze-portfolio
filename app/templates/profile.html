@@ -15,7 +15,7 @@
             <article class="project-print" id="preview-{{ slug }}" data-preview="{{ slug }}" aria-labelledby="title-{{ slug }}"{% if slug != selected %} hidden{% endif %}>
                 <header class="preview-heading">
                     <div><h2 id="title-{{ slug }}">{{ project.title }}</h2><p>{{ project.summary }}</p></div>
-                    <a class="text-link" href="{{ url_for('project', slug=slug) }}">Open project</a>
+                    <a class="text-link" href="{{ project.live or project.github }}">{{ 'Live demo' if project.live else 'GitHub repository' }}</a>
                 </header>
                 {{ project_example(slug, schedules, moon_photo, project.approach, compact=true) }}
             </article>

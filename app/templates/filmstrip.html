@@ -25,7 +25,7 @@
 <nav class="film-navigation" aria-label="Projects">
     <div class="film-strip"{% if interactive %} data-film-picker{% endif %}>
         {% for slug, project in projects.items() %}
-        <a class="film-frame" href="{{ url_for('project', slug=slug) }}"
+        <a class="film-frame" href="{{ url_for('profile', project=slug) }}"
            {% if interactive %} data-project="{{ slug }}" aria-controls="preview-{{ slug }}"{% endif %}
            {% if slug == current %} aria-current="{{ 'true' if interactive else 'page' }}"{% endif %}>
             {% if interactive %}<span class="film-image">{% endif %}

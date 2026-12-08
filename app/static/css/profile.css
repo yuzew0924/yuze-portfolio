@@ -409,6 +409,13 @@ body.work-theme { --paper: #f1e8db; --surface: #fdf9ef; --line: #dacbb8; --tint:
 }
 .film-more:hover { text-decoration: underline; text-underline-offset: .22em; }
 .work-home .film-more { justify-self: start; width: var(--film-width); margin-top: 18px; }
+@media (min-width: 801px) {
+    .work-home .film-navigation { display: grid; align-self: stretch; }
+    .work-home .film-strip { display: flex; flex-direction: column; }
+    .work-home .film-frame { flex: 0 0 auto; }
+    .work-home .film-frame:has(+ .film-more) { margin-bottom: 18px; }
+    .work-home .film-more { align-self: start; margin-top: auto; }
+}
 .work-home .frame-art { background: #21160e; }
 .work-home .frame-art img { width: 100%; height: 100%; object-fit: contain; }
 

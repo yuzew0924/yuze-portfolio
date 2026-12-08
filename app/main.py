@@ -52,17 +52,17 @@ def profile():
     )
 
 
-@app.route("/work/lunar-phase", defaults={"slug": "lunar-phase-classification"})
 @app.route("/work/<slug>")
 def project(slug):
-    if slug not in PROJECTS:
+    project = PROJECTS.get(slug)
+    if project is None:
         abort(404)
-    if slug == "lunar-phase-classification" and request.path != "/work/lunar-phase":
-        return redirect(url_for("project", slug=slug), code=301)
-    return render_template(
-        "project.html", project=PROJECTS[slug], projects=PROJECTS, slug=slug,
-        schedules=SCHEDULES, moon_photo=find_photo(MOON_PHOTO),
-    )
+    return redirect(project.get("live") or project["github"])
+
+
+@app.route("/work/lunar-phase")
+def legacy_lunar_project():
+    return project("lunar-phase-classification")
 
 
 @app.route("/about")
