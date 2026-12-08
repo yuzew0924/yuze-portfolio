@@ -1,14 +1,8 @@
 {% from 'photo.html' import photo_image %}
 
-{% macro frame_art(slug, moon, schedules, interactive=false) %}
+{% macro frame_art(slug, moon, schedules) %}
 <span class="frame-art art-{{ slug }}" aria-hidden="true">
-    {% if interactive and slug == 'calendar-agent' %}
-    <span class="film-calendar">
-        <strong>Mar</strong>
-        <span>{% for day in 'SMTWTFS' %}<i>{{ day }}</i>{% endfor %}</span>
-        <span>{% for date in range(1, 15) %}<i>{{ date }}</i>{% endfor %}</span>
-    </span>
-    {% elif slug == 'calendar-agent' %}
+    {% if slug == 'calendar-agent' %}
     <span class="mini-calendar">
         {% for day in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri') %}<i>{{ day }}</i>{% endfor %}
         {% for row in schedules[0].rows if row[1:]|select|list %}
@@ -37,7 +31,7 @@
             {% if frame_photos and slug in frame_photos %}
                 <span class="frame-art">{{ photo_image(frame_photos[slug], '', '200px', 'eager') }}</span>
             {% else %}
-                {{ frame_art(slug, moon, schedules, interactive) }}
+                {{ frame_art(slug, moon, schedules) }}
             {% endif %}
             <span class="frame-name">{{ project.title }}</span>
         </a>

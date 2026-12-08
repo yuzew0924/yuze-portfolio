@@ -6,16 +6,14 @@
 {% block content %}
 <section class="work-index" aria-label="Selected work">
     <div class="work-intro">
-        <h1>I study computer science at UW and build tools for problems I run into.</h1>
-        <a class="home-github" href="https://github.com/yuzew0924">GitHub <span aria-hidden="true">↗</span></a>
+        <h1>Work</h1>
+        <p class="intro">Projects in AI, computer vision, and robotics.</p>
     </div>
     {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos, film_photos=film_photos) }}
     <div class="print-station">
-        <div class="printer" aria-hidden="true"></div>
-        <div class="camera-head" aria-hidden="true">
-            <img src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411">
+        <div class="camera-head">
+            <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">
         </div>
-        <p class="print-instruction"{% if selected %} hidden{% endif %}>Choose a frame to print a preview.</p>
         <div class="print-tray" id="work-print" aria-label="Project preview">
             {% for slug, project in projects.items() %}
             <article class="project-print" id="preview-{{ slug }}" data-preview="{{ slug }}" aria-labelledby="title-{{ slug }}"{% if slug != selected %} hidden{% endif %}>
@@ -31,4 +29,4 @@
     {% include 'contact_footer.html' %}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=7" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=5" defer></script>{% endblock %}
