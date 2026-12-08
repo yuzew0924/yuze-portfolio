@@ -5,7 +5,7 @@
 {% block title %}Work — Ethan Wang{% endblock %}
 {% block content %}
 <section class="work-index" aria-label="Selected work">
-    {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos, film_photos=film_photos) }}
+    {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos) }}
     <div class="print-station">
         <div class="camera-head">
             <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">

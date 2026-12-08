@@ -26,12 +26,6 @@ WORK_FRAME_PATHS = {
     "heart-disease-analysis": "Landscapes/000084040020.webp",
 }
 
-WORK_FILM_PHOTOS = (
-    ("Nature", COVER_PATHS["Nature"]),
-    ("People", COVER_PATHS["People"]),
-    ("Night Sky", "Night/DSC07185.webp"),
-)
-
 
 def find_photo(path):
     image = next((image for image in get_images() if image["path"] == path), None)
@@ -52,14 +46,8 @@ def profile():
     images = {image["path"]: image for image in get_images()}
     frames = {slug: images[path] for slug, path in WORK_FRAME_PATHS.items() if path in images}
     add_previews(frames.values())
-    film_photos = [
-        {"label": label, "photo": images[path]}
-        for label, path in WORK_FILM_PHOTOS if path in images
-    ]
-    add_previews(entry["photo"] for entry in film_photos)
     return render_template(
         "profile.html", projects=PROJECTS, selected=selected, frame_photos=frames,
-        film_photos=film_photos,
         schedules=SCHEDULES, moon_photo=frames.get("lunar-phase-classification"),
     )
 
