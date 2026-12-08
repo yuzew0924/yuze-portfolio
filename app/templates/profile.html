@@ -12,6 +12,9 @@
     {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos, film_photos=film_photos) }}
     <div class="print-station">
         <div class="printer" aria-hidden="true"></div>
+        <div class="camera-head" aria-hidden="true">
+            <img src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411">
+        </div>
         <p class="print-instruction"{% if selected %} hidden{% endif %}>Choose a frame to print a preview.</p>
         <div class="print-tray" id="work-print" aria-label="Project preview">
             {% for slug, project in projects.items() %}

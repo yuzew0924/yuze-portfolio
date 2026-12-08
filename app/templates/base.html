@@ -8,11 +8,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     {% if photo_site|default(false) or home_scene|default(false) %}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&amp;display=swap">
-    {% else %}
+    {% endif %}
+    {% if not photo_site|default(false) %}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital@0;1&amp;display=swap">
     {% endif %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
-    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=23">
+    <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=24">
     {% block head %}{% endblock %}
 </head>
 <body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}{% if home_scene|default(false) %} work-home{% endif %}">

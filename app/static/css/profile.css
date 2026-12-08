@@ -372,19 +372,39 @@ body.work-home {
     font: italic clamp(1.05rem, 1.55vw, 1.5rem)/1.4 var(--display-font);
 }
 .work-home .print-station { container-type: inline-size; }
-.work-home .print-tray {
-    --printer-width: min(100cqi, 500px);
-    --slot-center: 52.75%;
-    --slot-half: 41.75%;
-    --slot-overlap: calc(var(--printer-width) * .0875);
-    width: var(--printer-width);
-    margin: 0;
+.work-home .camera-head { display: none; }
+.work-home .print-tray:has(.project-print:not([hidden])) {
+    --camera-width: min(60cqi, 480px);
+    --slot-center: calc(50% - var(--camera-width) * .025);
+    --slot-half: calc(var(--camera-width) * .375);
+    --slot-overlap: calc(var(--camera-width) * .063);
+    width: min(100%, 860px);
+    margin: calc(-1 * var(--slot-overlap)) auto 0;
     padding-inline: 0;
     filter: drop-shadow(0 9px 9px #49331f3d);
 }
-.work-home .print-tray:has(.project-print:not([hidden])) {
-    margin-top: calc(-1 * var(--slot-overlap));
+.work-home .print-station:has(.project-print:not([hidden])) {
+    --display-font: "Fraunces", Georgia, serif;
+    --paper: #f1e8db;
+    --surface: #fdf9ef;
+    --line: #dacbb8;
+    --tint: #e9dbca;
+    --ink: #2b2118;
+    --accent: #684823;
+    padding: clamp(16px, 3vw, 36px) clamp(12px, 2.3vw, 32px) 20px;
+    background: radial-gradient(ellipse at 50% 20%, #eee1ce, #e7d6bf 90%);
+    color: var(--ink);
 }
+.work-home .print-station:has(.project-print:not([hidden])) .printer { display: none; }
+.work-home .print-station:has(.project-print:not([hidden])) .camera-head {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: min(60cqi, 480px);
+    margin-inline: auto;
+    filter: drop-shadow(4px 8px 8px #4d321943);
+}
+.work-home .camera-head img { height: auto; }
 .work-home .project-print {
     position: relative;
     isolation: isolate;
@@ -392,7 +412,7 @@ body.work-home {
     border: 0;
     box-shadow: none;
     transform-origin: var(--slot-center) top;
-    padding: clamp(65px, 13cqi, 100px) clamp(18px, 4cqi, 48px) 30px;
+    padding: clamp(38px, 7cqi, 74px) clamp(18px, 4cqi, 48px) 30px;
 }
 .work-home .project-print::before {
     content: "";
