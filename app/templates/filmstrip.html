@@ -28,11 +28,13 @@
         <a class="film-frame" href="{{ url_for('project', slug=slug) }}"
            {% if interactive %} data-project="{{ slug }}" aria-controls="preview-{{ slug }}"{% endif %}
            {% if slug == current %} aria-current="{{ 'true' if interactive else 'page' }}"{% endif %}>
+            {% if interactive %}<span class="film-image">{% endif %}
             {% if frame_photos and slug in frame_photos %}
                 <span class="frame-art">{{ photo_image(frame_photos[slug], '', '200px', 'eager') }}</span>
             {% else %}
                 {{ frame_art(slug, moon, schedules) }}
             {% endif %}
+            {% if interactive %}</span>{% endif %}
             <span class="frame-name">{{ project.title }}</span>
         </a>
         {% endfor %}
@@ -40,7 +42,7 @@
         {% for entry in film_photos %}
         {% set photo = entry.photo %}
         <a class="film-frame film-photo" href="{{ url_for('album', category=photo.category|lower, photo=photo.filename.rsplit('.', 1)[0]) }}">
-            <span class="frame-art">{{ photo_image(photo, '', '230px') }}</span>
+            <span class="film-image"><span class="frame-art">{{ photo_image(photo, '', '230px') }}</span></span>
             <span class="frame-name">{{ entry.label }}</span>
         </a>
         {% endfor %}
