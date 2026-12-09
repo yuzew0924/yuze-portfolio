@@ -107,16 +107,6 @@ body.portfolio-page {
 .album-card span { display: flex; justify-content: space-between; gap: 8px; padding-top: 7px; text-transform: uppercase; }
 .album-card-grid + .text-link { margin-top: 14px; }
 
-body.album-page {
-    --paper: #102034;
-    --surface: #0c1828;
-    --ink: #f2f5f6;
-    --muted: #d1dbdf;
-    --line: #6a777d;
-    --accent: #aec7ff;
-    --label: #ffb582;
-    color-scheme: dark;
-}
 .album-tools, .album-tools form { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
 .album-tools { margin-top: 14px; font-size: .8125rem; text-transform: uppercase; }
 .album-tools select, .album-tools button {

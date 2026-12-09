@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
     <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=26">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}?v=6">
     {% block head %}{% endblock %}
 </head>
 <body class="portfolio-page{% if request.endpoint == 'album' %} album-page{% endif %}">
