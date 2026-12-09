@@ -1,4 +1,5 @@
 from pathlib import Path
+from random import choice
 
 from flask import Flask, abort, redirect, render_template, request, url_for
 
@@ -7,14 +8,8 @@ from app.projects import PROJECTS, SCHEDULES
 
 app = Flask(__name__)
 
-COVER_PATHS = {
-    "Night": "Night/DSC06874.webp",
-    "Nature": "Nature/000084040007.webp",
-    "Urban": "Urban/DSC00164.webp",
-    "Aviation": "Aviation/DSC07441.webp",
-    "People": "People/DSC03230.webp",
-}
-MOON_PHOTO = COVER_PATHS["Night"]
+FEATURED_ALBUMS = ("Night", "Nature", "Urban", "Aviation", "People")
+MOON_PHOTO = "Night/DSC06874.webp"
 MOON_SLUG = Path(MOON_PHOTO).stem
 PAGE_SIZE = 16
 
@@ -83,18 +78,19 @@ def about():
 
 @app.route("/photography")
 def photography():
-    images = get_images()
-    by_path = {image["path"]: image for image in images}
-    covers = {}
-    for image in images:
-        covers.setdefault(image["category"], image)
-    ordered_covers = {
-        name: by_path.get(COVER_PATHS.get(name)) or covers[name]
-        for name in dict.fromkeys([*COVER_PATHS, *sorted(covers)])
-        if name in covers
+    by_category = {}
+    for image in get_images():
+        by_category.setdefault(image["category"], []).append(image)
+
+    covers = {
+        name: choice(by_category[name])
+        for name in dict.fromkeys([*FEATURED_ALBUMS, *sorted(by_category)])
+        if name in by_category
     }
-    add_previews(ordered_covers.values())
-    return render_template("photography.html", covers=ordered_covers)
+    add_previews(covers.values())
+    response = app.make_response(render_template("photography.html", covers=covers))
+    response.cache_control.no_store = True
+    return response
 
 
 @app.route("/photography/<category>")
@@ -121,7 +117,7 @@ def album(category):
                 visible_count = max(visible_count, (index // PAGE_SIZE + 1) * PAGE_SIZE)
                 break
 
-    nav_categories = list(dict.fromkeys([*COVER_PATHS, *available.values()]))
+    nav_categories = list(dict.fromkeys([*FEATURED_ALBUMS, *available.values()]))
     return render_template(
         "gallery.html",
         category=category,
