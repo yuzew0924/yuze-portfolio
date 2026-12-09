@@ -1,6 +1,9 @@
 import json
 from datetime import datetime
 from pathlib import Path
+from random import shuffle
+
+from PIL import Image
 
 from app.photo_descriptions import PHOTO_DESCRIPTIONS
 
@@ -89,3 +92,19 @@ def add_previews(images):
             if (IMAGE_DIR / (path := preview_path(image["path"], width))).is_file()
         }
     return images
+
+
+def random_landscape_photo():
+    photos = get_images()
+    shuffle(photos)
+    for photo in photos:
+        try:
+            with Image.open(IMAGE_DIR / photo["path"]) as image:
+                width, height = image.size
+                if image.getexif().get(274) in (5, 6, 7, 8):
+                    width, height = height, width
+        except (OSError, ValueError):
+            continue
+        if width > height:
+            return add_previews([photo])[0]
+    return None

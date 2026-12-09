@@ -1,5 +1,6 @@
 PROJECTS = {
     "calendar-agent": {
+        "tags": ('Scheduling', 'Constraint solving'),
         "title": "Calendar Agent",
         "summary": "A conversational assistant for building conflict-free weekly schedules.",
         "live": "https://courseschedulepilot.vercel.app",
@@ -8,6 +9,7 @@ PROJECTS = {
         "tradeoff": "These two illustrative schedules use the same three courses. Two campus days leave longer gaps between meetings. Placing meetings closer together requires a third campus day.",
     },
     "uw-major-advisor": {
+        "tags": ('LLM', 'RAG', 'UW data'),
         "title": "UW Major Advisor",
         "summary": "A UW admissions and degree-planning assistant with answers grounded in cited sources.",
         "live": "https://uw-major-advisor.streamlit.app/",
@@ -16,6 +18,7 @@ PROJECTS = {
         "tradeoff": "The assistant answers from the retrieved passages. When they do not support a reliable answer, the prompt asks it to say so. Inline citations let students check the wording and exceptions on the official page.",
     },
     "jobfolio": {
+        "tags": ('Web app', 'Supabase'),
         "title": "Jobfolio",
         "summary": "A tracker that keeps job applications organized in one place.",
         "live": "https://jobfolio-tracker.vercel.app/",
@@ -24,6 +27,8 @@ PROJECTS = {
         "tradeoff": "The app requires an authenticated session for job actions. Supabase row-level security scopes records to their owner, and job files live in a private storage bucket.",
     },
     "lunar-phase-classification": {
+        "tags": ('CNN', 'ResNet-18', 'Image classification'),
+        "field": "Computer vision",
         "title": "Lunar Phase Classification",
         "summary": "A comparison of a custom CNN and ResNet-18 across seven lunar phases.",
         "github": "https://github.com/yuzew0924/lunar-phase-classification",
@@ -31,6 +36,8 @@ PROJECTS = {
         "tradeoff": "ResNet-18 reached 87.18% test accuracy, versus 64.10% for the custom CNN. ResNet-18 predicted full moon for 28% of waning crescents and 11% of gibbous moons in the test split. The photograph above was scored separately with the custom CNN checkpoint.",
     },
     "heart-disease-analysis": {
+        "tags": ('Exploratory analysis', 'Classification'),
+        "field": "Data analysis",
         "title": "Heart Disease Analysis",
         "summary": "Exploratory data analysis and model comparison using clinical variables.",
         "github": "https://github.com/yuzew0924/heart-disease-analysis",

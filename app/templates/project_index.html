@@ -1,0 +1,10 @@
+{% macro project_index(entries) %}
+<ul class="project-index">
+    {% for slug, project in entries %}
+    <li>
+        <a href="{{ url_for('project', slug=slug) }}"><span aria-hidden="true" class="index-marker">[+]</span>{{ project.title }}</a>
+        <span>{{ project.summary }}</span>
+    </li>
+    {% endfor %}
+</ul>
+{% endmacro %}

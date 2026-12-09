@@ -1,33 +1,18 @@
 {% extends 'base.html' %}
 {% from 'photo.html' import photo_image %}
-{% set photo_site = true %}
-{% set stylesheet = 'css/gallery.css' %}
 {% block title %}Photography — Ethan Wang{% endblock %}
 {% block content %}
-<section class="photography-home">
+<header class="page-intro">
     <h1>Photography</h1>
-    {% if moon_photo %}
-    <figure class="album-hero">
-        <button type="button" class="photo-open" aria-label="Enlarge the featured moon photograph"
-                data-full-src="{{ url_for('static', filename='images/' ~ moon_photo.path) }}"
-                data-description="{{ moon_photo.description }}" data-date="{{ moon_photo.date }}" data-moon>
-            <img src="{{ url_for('static', filename='images/' ~ moon_photo.path) }}" alt="{{ moon_photo.description }}" width="2000" height="1333" fetchpriority="high">
-        </button>
-        <figcaption>{{ moon_photo.description }} <time datetime="{{ moon_photo.date }}">{{ moon_photo.date }}</time></figcaption>
-    </figure>
-    {% endif %}
-    <div class="album-covers">
-        {% for category, photo in covers.items() %}
-        <a class="album-cover press" href="{{ url_for('album', category=category|lower) }}">
-            {{ photo_image(photo, '', '(max-width: 680px) 45vw, 18vw') }}
-            <span>{{ category }}</span>
-        </a>
-        {% endfor %}
-    </div>
-    <a class="text-link" href="{{ url_for('album', category='all') }}">Browse all photos</a>
-</section>
-{% endblock %}
-{% block scripts %}
-{% include 'lightbox.html' %}
-<script src="{{ url_for('static', filename='js/gallery_lightbox.js') }}?v=5" defer></script>
+    <p>A personal collection of places, people, and moments.</p>
+</header>
+<div class="album-card-grid ruled-section">
+    {% for category, photo in covers.items() %}
+    <a class="album-card" href="{{ url_for('album', category=category|lower) }}">
+        {{ photo_image(photo, '', '(max-width: 640px) 45vw, 280px') }}
+        <span class="mono">{{ category }} <b aria-hidden="true">→</b></span>
+    </a>
+    {% endfor %}
+</div>
+<a class="text-link" href="{{ url_for('album', category='all') }}">Browse all photos</a>
 {% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% from 'project_examples.html' import project_example %}
+{% set section = 'projects' %}
+{% block title %}{{ project.title }} — Ethan Wang{% endblock %}
+{% block content %}
+<header class="page-intro">
+    <nav class="section-label project-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('projects') }}">Projects</a><span aria-hidden="true">/</span><span>{{ project.title }}</span></nav>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.summary }}</p>
+    <ul class="tag-list" aria-label="Topics">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+</header>
+<section class="entry-row project-overview">
+    <div class="entry-meta"><h2>Overview</h2></div>
+    <div class="entry-content">
+        <p>{{ project.approach }}</p>
+        {% if project.tradeoff %}<p>{{ project.tradeoff }}</p>{% endif %}
+        <div class="inline-links">
+            {% if project.live %}<a href="{{ project.live }}">Live demo</a>{% endif %}
+            <a href="{{ project.github }}">Source code</a>
+        </div>
+    </div>
+</section>
+{% if slug != 'heart-disease-analysis' %}
+<section class="entry-row project-overview">
+    <div class="entry-meta"><h2>Example</h2></div>
+    <div class="entry-content">
+        {{ project_example(slug, schedules, moon_photo, project.approach, show_source=(slug == 'uw-major-advisor')) }}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=5" defer></script>{% endblock %}

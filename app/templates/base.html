@@ -6,28 +6,24 @@
     <title>{% block title %}Ethan Wang{% endblock %}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    {% if photo_site|default(false) %}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baskervville&amp;display=swap">
-    {% else %}
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital@0;1&amp;display=swap">
-    {% endif %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}?v=4">
     <link rel="stylesheet" href="{{ url_for('static', filename=stylesheet|default('css/profile.css')) }}?v=26">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/portfolio.css') }}?v=5">
     {% block head %}{% endblock %}
 </head>
-<body class="{{ 'photography-theme' if photo_site|default(false) else 'work-theme' }}{% if home_scene|default(false) %} work-home{% endif %}">
-    <header class="site-header">
-        {% if not home_scene|default(false) %}<a href="{{ url_for('profile') }}" class="brand">Ethan Wang</a>{% endif %}
+<body class="portfolio-page{% if request.endpoint == 'album' %} album-page{% endif %}">
+    {% set active = section|default(request.endpoint) %}
+    <header class="site-header portfolio-header">
+        <a href="{{ url_for('profile') }}" class="brand">Ethan Wang</a>
         <nav aria-label="Main navigation">
-            <span class="site-modes">
-            <a href="{{ url_for('profile') }}"{% if not photo_site|default(false) and request.endpoint != 'about' %} aria-current="{{ 'page' if request.endpoint == 'profile' else 'location' }}"{% endif %}>Work</a>
-            <a href="{{ url_for('photography') }}"{% if photo_site|default(false) %} aria-current="{{ 'page' if request.endpoint == 'photography' else 'location' }}"{% endif %}>Photography</a>
-            </span>
-            <a href="{{ url_for('about') }}"{% if request.endpoint == 'about' %} aria-current="page"{% endif %}>About</a>
+            {% for endpoint, label in [('profile', 'Home'), ('research', 'Research'), ('projects', 'Projects'), ('photography', 'Photography'), ('about', 'About')] %}
+            <a href="{{ url_for(endpoint) }}"{% if active == endpoint %} aria-current="{{ 'page' if request.endpoint == endpoint else 'location' }}"{% endif %}>{{ label }}</a>
+            {% endfor %}
         </nav>
     </header>
     <main id="main-content">{% block content %}{% endblock %}</main>
-    {% if not home_scene|default(false) %}{% include 'contact_footer.html' %}{% endif %}
+    {% include 'contact_footer.html' %}
     {% block scripts %}{% endblock %}
 </body>
 </html>

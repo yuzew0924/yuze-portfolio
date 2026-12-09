@@ -1,28 +1,35 @@
 {% extends 'base.html' %}
-{% from 'project_examples.html' import project_example %}
-{% from 'filmstrip.html' import filmstrip %}
-{% set home_scene = true %}
-{% block title %}Work — Ethan Wang{% endblock %}
+{% from 'photo.html' import photo_image %}
+{% from 'project_index.html' import project_index %}
+{% block title %}Ethan Wang — Research, Projects & Photography{% endblock %}
+{% block head %}
+<meta name="description" content="Ethan (Yuze) Wang, computer science student at the University of Washington. Explore my software projects, computer vision experiments, and photography.">
+{% endblock %}
 {% block content %}
-<section class="work-index" aria-label="Selected work">
-    {{ filmstrip(projects, moon_photo, schedules, current=selected, interactive=true, frame_photos=frame_photos) }}
-    <div class="print-station">
-        <div class="camera-head">
-            <img class="instant-camera" src="{{ url_for('static', filename='art/instant-camera.webp') }}" alt="" width="850" height="411" fetchpriority="high">
-        </div>
-        <div class="print-tray" id="work-print" aria-label="Project preview">
-            {% for slug, project in projects.items() %}
-            <article class="project-print" id="preview-{{ slug }}" data-preview="{{ slug }}" aria-labelledby="title-{{ slug }}"{% if slug != selected %} hidden{% endif %}>
-                <header class="preview-heading">
-                    <div><h2 id="title-{{ slug }}">{{ project.title }}</h2><p>{{ project.summary }}</p></div>
-                    <a class="text-link" href="{{ project.live or project.github }}">{{ 'Live demo' if project.live else 'GitHub repository' }}</a>
-                </header>
-                {{ project_example(slug, schedules, moon_photo, project.approach, compact=true) }}
-            </article>
-            {% endfor %}
-        </div>
+<section class="feature-split home-feature{% if not featured_photo %} home-feature-text-only{% endif %}" aria-labelledby="home-title">
+    <div>
+        <header class="page-intro home-intro">
+            <h1 id="home-title">Ethan Wang</h1>
+            <p>Computer Science at UW</p>
+        </header>
+        <p>I’m a computer science student interested in computer vision, robotics, and building software that helps people make decisions. I also photograph the night sky and places I explore around Washington.</p>
+        <nav class="inline-links" aria-label="Explore the portfolio">
+            <a href="{{ url_for('research') }}">Research</a>
+            <a href="{{ url_for('projects') }}">Projects</a>
+            <a href="{{ url_for('photography') }}">Photography</a>
+        </nav>
     </div>
-    {% include 'contact_footer.html' %}
+    {% if featured_photo %}
+    <figure class="featured-photo">
+        <a class="featured-frame" href="{{ url_for('album', category=featured_photo.category|lower, photo=featured_photo.filename.rsplit('.', 1)[0]) }}">
+            {{ photo_image(featured_photo, featured_photo.description or (featured_photo.category ~ ' photograph'), '(max-width: 340px) calc(100vw - 60px), 280px', 'eager', 'high') }}
+        </a>
+        <figcaption><span>Fig. 01</span> / {{ featured_photo.category }}</figcaption>
+    </figure>
+    {% endif %}
+</section>
+<section class="ruled-section" id="projects">
+    <h2 class="section-label">Projects index</h2>
+    {{ project_index(entries) }}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=5" defer></script>{% endblock %}

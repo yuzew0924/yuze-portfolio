@@ -42,14 +42,14 @@
     </section>
 {% endmacro %}
 
-{% macro advisor_example() %}
+{% macro advisor_example(show_source=false) %}
 <div class="advisor-example">
     <div class="sample-answer">
         <p class="eyebrow">Sample answer</p>
         <h3>What are the Informatics prerequisites?</h3>
         <p>Current UW students need INFO 200, approved courses in programming and statistics, and a separate social sciences course. Finish them by the end of the quarter before you apply. <a href="#advisor-source" class="citation" data-citation aria-label="Show UW source 1">[1]</a></p>
     </div>
-    <details class="source-card" id="advisor-source">
+    <details class="source-card" id="advisor-source"{% if show_source %} open{% endif %}>
         <summary>Cited source</summary>
         <p>UW Information School · Informatics Prerequisites</p>
         <blockquote><mark>“In order to be considered for admission, applicants who are current UW students must complete all four prerequisite courses.”</mark></blockquote>
@@ -100,9 +100,9 @@
 </section>
 {% endmacro %}
 
-{% macro project_example(slug, schedules, moon_photo, description='', compact=false) %}
+{% macro project_example(slug, schedules, moon_photo, description='', compact=false, show_source=false) %}
     {% if slug == 'calendar-agent' %}{{ schedules_example(schedules, compact=compact) }}
-    {% elif slug == 'uw-major-advisor' %}{{ advisor_example() }}
+    {% elif slug == 'uw-major-advisor' %}{{ advisor_example(show_source) }}
     {% elif slug == 'lunar-phase-classification' %}{{ moon_example(moon_photo) }}
     {% elif slug == 'jobfolio' %}{{ jobfolio_example() }}
     {% else %}

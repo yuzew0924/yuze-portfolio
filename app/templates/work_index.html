@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'project_index.html' import project_index %}
+{% block title %}{{ title }} — Ethan Wang{% endblock %}
+{% block content %}
+<header class="page-intro">
+    <h1>{{ title }}</h1>
+    <p>{{ description }}</p>
+</header>
+{% if request.endpoint == 'research' %}
+<div class="entry-list research-list">
+    {% for slug, project in entries %}
+    <article class="entry-row">
+        <div class="entry-meta">{% if project.period %}<span>{{ project.period }}</span>{% else %}<span>{{ project.field }}</span>{% endif %}</div>
+        <div class="entry-content">
+            <h2><a class="entry-title" href="{{ url_for('project', slug=slug) }}">{{ project.title }} <span aria-hidden="true">→</span></a></h2>
+            <p>{{ project.summary }}</p>
+            <ul class="tag-list" aria-label="Topics">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="ruled-section">{{ project_index(entries) }}</div>
+{% endif %}
+{% endblock %}
