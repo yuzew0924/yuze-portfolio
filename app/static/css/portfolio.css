@@ -19,7 +19,22 @@ body.portfolio-page {
 
 .portfolio-page main { min-height: 65vh; padding-bottom: 42px; }
 .portfolio-page .site-header { gap: 0 24px; padding-block: 8px; }
-.portfolio-page .brand { font: 700 1.3rem var(--display-font); letter-spacing: -.04em; }
+.portfolio-page .brand {
+    position: relative;
+    padding-inline-start: 9px;
+    font: 500 1rem var(--mono);
+    letter-spacing: -.035em;
+}
+.portfolio-page .brand::before {
+    position: absolute;
+    top: calc(50% - 9px);
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-top: 1px solid currentColor;
+    border-left: 1px solid currentColor;
+    content: "";
+}
 .portfolio-page .site-header nav { gap: 0 clamp(12px, 2.5vw, 26px); }
 .portfolio-page .site-header nav a { color: var(--ink); font-weight: 500; }
 .portfolio-page a { color: var(--accent); }
@@ -142,6 +157,9 @@ body.portfolio-page {
 }
 
 .home-intro { padding: 0 0 14px; }
+.home-contact { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.home-contact a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; }
+.home-contact span { color: var(--muted); }
 .research-list .entry-row { padding-block: 24px; }
 .research-list .entry-content { border-left: 0; padding-left: 0; }
 .research-list .entry-title { display: flex; justify-content: space-between; gap: 12px; }

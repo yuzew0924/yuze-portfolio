@@ -13,11 +13,11 @@
             <p>Computer Science at UW</p>
         </header>
         <p>I’m a computer science student interested in computer vision, robotics, and building software that helps people make decisions. I also photograph the night sky and places I explore around Washington.</p>
-        <nav class="inline-links" aria-label="Explore the portfolio">
-            <a href="{{ url_for('research') }}">Research</a>
-            <a href="{{ url_for('projects') }}">Projects</a>
-            <a href="{{ url_for('photography') }}">Photography</a>
-        </nav>
+        <div class="home-contact">
+            <a href="https://github.com/yuzew0924">GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:yuzew924@uw.edu">Email</a>
+        </div>
     </div>
     {% if featured_photo %}
     <figure class="featured-photo">
