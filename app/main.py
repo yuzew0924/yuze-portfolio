@@ -1,5 +1,6 @@
 from pathlib import Path
-from random import choice
+from random import Random
+from secrets import randbits
 
 from flask import Flask, abort, redirect, render_template, request, url_for
 
@@ -8,8 +9,14 @@ from app.projects import PROJECTS, SCHEDULES
 
 app = Flask(__name__)
 
-FEATURED_ALBUMS = ("Night", "Nature", "Urban", "Aviation", "People")
-MOON_PHOTO = "Night/DSC06874.webp"
+COVER_PATHS = {
+    "Night": "Night/DSC06874.webp",
+    "Nature": "Nature/000084040007.webp",
+    "Urban": "Urban/DSC00164.webp",
+    "Aviation": "Aviation/DSC07441.webp",
+    "People": "People/DSC03230.webp",
+}
+MOON_PHOTO = COVER_PATHS["Night"]
 MOON_SLUG = Path(MOON_PHOTO).stem
 PAGE_SIZE = 16
 
@@ -79,18 +86,18 @@ def about():
 @app.route("/photography")
 def photography():
     by_category = {}
+    by_path = {}
     for image in get_images():
-        by_category.setdefault(image["category"], []).append(image)
+        by_category.setdefault(image["category"], image)
+        by_path[image["path"]] = image
 
     covers = {
-        name: choice(by_category[name])
-        for name in dict.fromkeys([*FEATURED_ALBUMS, *sorted(by_category)])
+        name: by_path.get(COVER_PATHS.get(name), by_category[name])
+        for name in dict.fromkeys([*COVER_PATHS, *sorted(by_category)])
         if name in by_category
     }
     add_previews(covers.values())
-    response = app.make_response(render_template("photography.html", covers=covers))
-    response.cache_control.no_store = True
-    return response
+    return render_template("photography.html", covers=covers)
 
 
 @app.route("/photography/<category>")
@@ -103,12 +110,17 @@ def album(category):
     category_name = available.get(category, "All photos")
     photos = [image for image in images if category == "all" or image["category"] == category_name]
     order = request.args.get("sort")
+    page = max(1, request.args.get("page", 1, type=int))
+    seed = None
     if order == "oldest":
         photos.sort(key=lambda image: (image["sort_key"], image["path"]))
-    elif category == "night" and order != "newest":
-        photos.sort(key=lambda image: image["path"] != MOON_PHOTO)
+    elif order != "newest":
+        order = "random"
+        seed = request.args.get("seed", type=int) if page > 1 else None
+        if seed is None:
+            seed = randbits(64)
+        Random(seed).shuffle(photos)
 
-    page = max(1, request.args.get("page", 1, type=int))
     visible_count = page * PAGE_SIZE
     requested_photo = request.args.get("photo")
     if requested_photo:
@@ -117,8 +129,8 @@ def album(category):
                 visible_count = max(visible_count, (index // PAGE_SIZE + 1) * PAGE_SIZE)
                 break
 
-    nav_categories = list(dict.fromkeys([*FEATURED_ALBUMS, *available.values()]))
-    return render_template(
+    nav_categories = list(dict.fromkeys([*COVER_PATHS, *available.values()]))
+    response = app.make_response(render_template(
         "gallery.html",
         category=category,
         category_name=category_name,
@@ -126,9 +138,13 @@ def album(category):
         photos=add_previews(photos[:visible_count]),
         photo_count=len(photos),
         order=order,
+        seed=seed,
         next_page=visible_count // PAGE_SIZE + 1 if visible_count < len(photos) else None,
         moon_path=MOON_PHOTO,
-    )
+    ))
+    if order == "random":
+        response.cache_control.no_store = True
+    return response
 
 
 @app.route("/profile")

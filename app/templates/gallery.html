@@ -13,7 +13,7 @@
         <form method="get" aria-label="Sort photos">
             <label for="photo-sort">Sort</label>
             <select id="photo-sort" name="sort">
-                {% if category == 'night' %}<option value="featured"{% if order not in ['newest', 'oldest'] %} selected{% endif %}>Featured</option>{% endif %}
+                <option value="random"{% if order == 'random' %} selected{% endif %}>Random</option>
                 <option value="newest"{% if order == 'newest' %} selected{% endif %}>Newest</option>
                 <option value="oldest"{% if order == 'oldest' %} selected{% endif %}>Oldest</option>
             </select>
@@ -41,7 +41,7 @@
     {% endfor %}
 </div>
 <div class="album-pagination">
-    {% if next_page %}<a class="button press" data-load-more href="{{ url_for('album', category=category, page=next_page, sort=order) }}">Load more</a>{% endif %}
+    {% if next_page %}<a class="button press" data-load-more href="{{ url_for('album', category=category, page=next_page, sort=order, seed=seed) }}">Load more</a>{% endif %}
     <p role="status">{{ photos|length }} of {{ photo_count }} photos</p>
 </div>
 {% else %}
