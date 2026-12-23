@@ -78,6 +78,11 @@ def legacy_lunar_project():
     return redirect(url_for("project", slug="lunar-phase-classification"), code=301)
 
 
+@app.route("/experience")
+def experience():
+    return render_template("experience.html")
+
+
 @app.route("/about")
 def about():
     return render_template("about.html")

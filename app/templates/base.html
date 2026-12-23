@@ -17,7 +17,7 @@
     <header class="site-header portfolio-header">
         <a href="{{ url_for('profile') }}" class="brand" aria-label="ethanyuze home"{% if active == 'profile' %} aria-current="page"{% endif %}>ethanyuze</a>
         <nav aria-label="Main navigation">
-            {% for endpoint, label in [('research', 'Research'), ('projects', 'Projects'), ('photography', 'Photography'), ('about', 'About')] %}
+            {% for endpoint, label in [('experience', 'Experience'), ('research', 'Research'), ('projects', 'Projects'), ('photography', 'Photography'), ('about', 'About')] %}
             <a href="{{ url_for(endpoint) }}"{% if active == endpoint %} aria-current="{{ 'page' if request.endpoint == endpoint else 'location' }}"{% endif %}>{{ label }}</a>
             {% endfor %}
         </nav>
