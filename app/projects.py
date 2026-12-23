@@ -1,11 +1,11 @@
 PROJECTS = {
     "calendar-agent": {
         "tags": ('Scheduling', 'Constraint solving'),
-        "title": "Calendar Agent",
-        "summary": "A conversational assistant for building conflict-free weekly schedules.",
+        "title": "Course Schedule Pilot",
+        "summary": "A UW course planner for comparing conflict-free schedules around existing commitments.",
         "live": "https://courseschedulepilot.vercel.app",
         "github": "https://github.com/yuzew0924/Course-Schedule-Pilot",
-        "approach": "I take the available lecture and quiz sections, reject overlapping combinations and ones that violate hard preferences, then rank the feasible schedules with deterministic scores.",
+        "approach": "I built a React and FastAPI planner that filters class section combinations for conflicts, availability, and course dependencies. It ranks valid schedules by start times, gaps between classes, and compactness.",
         "tradeoff": "These two illustrative schedules use the same three courses. Two campus days leave longer gaps between meetings. Placing meetings closer together requires a third campus day.",
     },
     "uw-major-advisor": {
@@ -25,6 +25,12 @@ PROJECTS = {
         "github": "https://github.com/yuzew0924/JobTracker",
         "approach": "I model each application as a job record with a status, notes, and optional résumé and cover-letter attachments. The job detail view includes a document preview.",
         "tradeoff": "The app requires an authenticated session for job actions. Supabase row-level security scopes records to their owner, and job files live in a private storage bucket.",
+    },
+    "study-spot": {
+        "tags": ("UW campus", "Study spaces"),
+        "title": "Study Spot",
+        "summary": "A project for finding study spaces on the University of Washington campus.",
+        "approach": "Study Spot helps UW students find campus study locations that fit their preferences.",
     },
     "lunar-phase-classification": {
         "tags": ('CNN', 'ResNet-18', 'Image classification'),

@@ -14,13 +14,15 @@
     <div class="entry-content">
         <p>{{ project.approach }}</p>
         {% if project.tradeoff %}<p>{{ project.tradeoff }}</p>{% endif %}
+        {% if project.live or project.github %}
         <div class="inline-links">
             {% if project.live %}<a href="{{ project.live }}">Live demo</a>{% endif %}
-            <a href="{{ project.github }}">Source code</a>
+            {% if project.github %}<a href="{{ project.github }}">Source code</a>{% endif %}
         </div>
+        {% endif %}
     </div>
 </section>
-{% if slug != 'heart-disease-analysis' %}
+{% if slug in ('calendar-agent', 'uw-major-advisor', 'jobfolio', 'lunar-phase-classification') %}
 <section class="entry-row project-overview">
     <div class="entry-meta"><h2>Example</h2></div>
     <div class="entry-content">
