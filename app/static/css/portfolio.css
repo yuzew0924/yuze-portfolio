@@ -143,6 +143,15 @@ body.portfolio-page {
 .about-contact li + li { margin-top: 8px; }
 .education { margin-top: 24px; }
 .education h2 { margin-bottom: 8px; }
+.education-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 16px;
+}
+.education-date { color: var(--muted); white-space: nowrap; }
+.education-entry + p { margin-top: 2px; }
 
 @media (max-width: 640px) {
     body.portfolio-page { --gutter: 20px; }
