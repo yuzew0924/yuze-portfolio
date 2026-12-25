@@ -1,0 +1,18 @@
+<div class="notebook-figures">
+    {% for filename, caption, notebook in example.figures %}
+    <figure>
+        <img src="{{ url_for('static', filename='project-results/' ~ filename) }}" alt="{{ caption }}" loading="lazy">
+        <figcaption><a href="{{ notebook }}">{{ caption }}</a></figcaption>
+    </figure>
+    {% endfor %}
+</div>
+<div class="example-panel notebook-metrics">
+    <table aria-label="Held-out test results">
+        <thead><tr>{% for column in example.headers %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
+        <tbody>
+            {% for row in example.rows %}
+            <tr>{% for value in row %}{% if loop.first %}<th scope="row">{{ value }}</th>{% else %}<td>{{ value }}</td>{% endif %}{% endfor %}</tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>

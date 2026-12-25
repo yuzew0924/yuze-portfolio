@@ -1,0 +1,8 @@
+{% if project.live %}
+<iframe class="streamlit-embed"
+        src="{{ project.live }}?embed=true"
+        title="{{ project.title }} interactive app"
+        loading="lazy"></iframe>
+{% else %}
+<p>A public demo link is not available yet. <a href="{{ project.github }}">View the source on GitHub</a>.</p>
+{% endif %}

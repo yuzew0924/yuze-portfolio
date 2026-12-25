@@ -5,7 +5,7 @@ from secrets import randbits
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 from app.photo_loader import add_previews, get_categories, get_images, random_landscape_photo
-from app.projects import PROJECTS, SCHEDULES
+from app.projects import PROJECTS
 
 app = Flask(__name__)
 
@@ -19,11 +19,6 @@ COVER_PATHS = {
 MOON_PHOTO = COVER_PATHS["Night"]
 MOON_SLUG = Path(MOON_PHOTO).stem
 PAGE_SIZE = 16
-
-
-def find_photo(path):
-    image = next((image for image in get_images() if image["path"] == path), None)
-    return add_previews([image])[0] if image else None
 
 
 @app.route("/")
@@ -63,10 +58,7 @@ def project(slug):
     project = PROJECTS.get(slug)
     if project is None:
         abort(404)
-    return render_template(
-        "project.html", slug=slug, project=project, schedules=SCHEDULES,
-        moon_photo=find_photo(MOON_PHOTO) if slug == "lunar-phase-classification" else None,
-    )
+    return render_template("project.html", project=project)
 
 
 @app.route("/work/lunar-phase")

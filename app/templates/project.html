@@ -1,34 +1,38 @@
 {% extends 'base.html' %}
-{% from 'project_examples.html' import project_example %}
 {% set section = 'projects' %}
+{% set example = project.example %}
 {% block title %}{{ project.title }} — Ethan Wang{% endblock %}
 {% block content %}
 <header class="page-intro">
     <nav class="section-label project-breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('projects') }}">Projects</a><span aria-hidden="true">/</span><span>{{ project.title }}</span></nav>
     <h1>{{ project.title }}</h1>
     <p>{{ project.summary }}</p>
-    <ul class="tag-list" aria-label="Topics">{% for tag in project.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {% if project.live or project.github %}
+    <div class="inline-links">
+        {% if project.live %}<a href="{{ project.live }}">Open live app</a>{% endif %}
+        {% if project.github %}<a href="{{ project.github }}">View source</a>{% endif %}
+    </div>
+    {% endif %}
 </header>
-<section class="entry-row project-overview">
-    <div class="entry-meta"><h2>Overview</h2></div>
-    <div class="entry-content">
-        <p>{{ project.approach }}</p>
-        {% if project.tradeoff %}<p>{{ project.tradeoff }}</p>{% endif %}
-        {% if project.live or project.github %}
-        <div class="inline-links">
-            {% if project.live %}<a href="{{ project.live }}">Live demo</a>{% endif %}
-            {% if project.github %}<a href="{{ project.github }}">Source code</a>{% endif %}
-        </div>
-        {% endif %}
-    </div>
+<dl class="project-facts">
+    <div><dt>Role</dt><dd>{{ project.role }}</dd></div>
+    <div><dt>Built with</dt><dd>{{ project.stack }}</dd></div>
+    <div><dt>Project type</dt><dd>{{ project.kind }}</dd></div>
+</dl>
+<section class="project-section ruled-section" aria-labelledby="example-title">
+    <h2 id="example-title">{{ example.heading }}</h2>
+    {% if example.caption %}<p class="mono project-caption">{{ example.caption }}</p>{% endif %}
+    {% include example.template %}
 </section>
-{% if slug in ('calendar-agent', 'uw-major-advisor', 'jobfolio', 'lunar-phase-classification') %}
-<section class="entry-row project-overview">
-    <div class="entry-meta"><h2>Example</h2></div>
-    <div class="entry-content">
-        {{ project_example(slug, schedules, moon_photo, project.approach, show_source=(slug == 'uw-major-advisor')) }}
-    </div>
+<section class="project-section ruled-section">
+    <h2>Overview</h2>
+    <p>{{ project.overview }}</p>
 </section>
-{% endif %}
+<section class="project-section ruled-section">
+    <h2>How it works</h2>
+    {% for paragraph in project.method %}<p>{{ paragraph }}</p>{% endfor %}
+    <ol class="project-flow" aria-label="Workflow">
+        {% for step in project.flow %}<li>{{ step }}</li>{% endfor %}
+    </ol>
+</section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/work.js') }}?v=5" defer></script>{% endblock %}

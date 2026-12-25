@@ -1,0 +1,23 @@
+<div class="project-example">
+    <section class="example-panel">
+        <h3>Schedule options</h3>
+        <p>2 ranked schedules</p>
+        <dl class="sample-fields">
+            <div><dt>Option 1</dt><dd>Labs on separate days · 370 min between classes per week</dd></div>
+            <div><dt>Option 2</dt><dd>Both labs on Thursday · 250 min between classes per week</dd></div>
+        </dl>
+    </section>
+    <section class="example-panel">
+        <h3>Weekly schedule</h3>
+        <p>Option with labs on separate days</p>
+        <table aria-label="Weekly schedule excerpt from repository sample data">
+            <thead><tr>{% for day in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri') %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+            <tbody>
+                <tr><td>CSE 373 A<br>9:30–10:20</td><td>—</td><td>CSE 373 A<br>9:30–10:20</td><td>—</td><td>CSE 373 A<br>9:30–10:20</td></tr>
+                <tr><td>CHEM 142 A<br>11:30–12:20</td><td>—</td><td>CHEM 142 A<br>11:30–12:20</td><td>—</td><td>CHEM 142 A<br>11:30–12:20</td></tr>
+                <tr><td>—</td><td>CHEM 142 AL<br>1:30–3:20</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <p class="project-caption">Excerpt from the repository’s sample schedule.</p>
+    </section>
+</div>
