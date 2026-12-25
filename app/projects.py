@@ -34,7 +34,6 @@ PROJECTS = {
     },
     "lunar-phase-classification": {
         "tags": ('CNN', 'ResNet-18', 'Image classification'),
-        "field": "Computer vision",
         "title": "Lunar Phase Classification",
         "summary": "A comparison of a custom CNN and ResNet-18 across seven lunar phases.",
         "github": "https://github.com/yuzew0924/lunar-phase-classification",
@@ -43,7 +42,6 @@ PROJECTS = {
     },
     "heart-disease-analysis": {
         "tags": ('Exploratory analysis', 'Classification'),
-        "field": "Data analysis",
         "title": "Heart Disease Analysis",
         "summary": "Exploratory data analysis and model comparison using clinical variables.",
         "github": "https://github.com/yuzew0924/heart-disease-analysis",

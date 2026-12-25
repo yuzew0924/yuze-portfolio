@@ -160,9 +160,6 @@ body.portfolio-page {
 .home-contact { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .home-contact a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; }
 .home-contact span { color: var(--muted); }
-.research-list .entry-row { padding-block: 24px; }
-.research-list .entry-content { border-left: 0; padding-left: 0; }
-.research-list .entry-title { display: flex; justify-content: space-between; gap: 12px; }
 .project-breadcrumb { display: flex; gap: 12px; margin-bottom: 24px; }
 .project-breadcrumb a { color: var(--ink); }
 .about-contact li { border-bottom: 1px solid var(--line); padding-bottom: 8px; }

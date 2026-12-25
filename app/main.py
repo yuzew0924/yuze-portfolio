@@ -46,11 +46,7 @@ def profile():
 
 @app.route("/research")
 def research():
-    return render_template(
-        "work_index.html", title="Research",
-        description="Experiments in computer vision and applied machine learning.",
-        entries=((slug, project) for slug, project in PROJECTS.items() if project.get("field")),
-    )
+    return redirect(url_for("projects"), code=301)
 
 
 @app.route("/projects")
